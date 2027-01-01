@@ -1,4 +1,4 @@
-name: Full-Site 7-Suite Chromium & Speaking ASR QA + Pages Deploy
+name: Full-Site 8-Suite Chromium & Speaking ASR QA + Pages Deploy
 
 on:
   push:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   chromium-qa:
-    name: Real Chromium 7-Suite QA (incl. Speaking ASR Server)
+    name: Real Chromium 8-Suite QA (incl. Speaking ASR & Theme Contrast)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -48,7 +48,7 @@ jobs:
           node --check fsi_speaking_module.js
           python3 -m py_compile speak_server.py
 
-      - name: Run 7-Suite Real Chromium + Speaking Server QA
+      - name: Run 8-Suite Real Chromium + Speaking Server QA
         run: |
           python3 qa_suite_v3836.py "let's do it.html" | tee qa_report_v3836.json
 
@@ -60,7 +60,7 @@ jobs:
           path: qa_report_v3836.json
 
   deploy-pages:
-    name: Deploy to GitHub Pages
+    name: Deploy to GitHub Pages (All Modules & Data Packs)
     needs: chromium-qa
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -76,9 +76,19 @@ jobs:
           mkdir -p dist
           cp "let's do it.html" dist/index.html
           cp "let's do it.html" "dist/let's do it.html"
-          cp sentence_practice_module.js dist/
-          cp fsi_speaking_module.js dist/
+          for ext in html js json css svg; do
+            for f in *.$ext; do
+              [ -f "$f" ] || continue
+              [ "$f" = "let's do it.html" ] && continue
+              case "$f" in qa_report_*.json) continue ;; esac
+              cp "$f" dist/
+            done
+          done
+          for d in data vocab_data dict_data roots_data images; do
+            [ -d "$d" ] && cp -r "$d" dist/
+          done
           touch dist/.nojekyll
+          ls -lh dist/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
