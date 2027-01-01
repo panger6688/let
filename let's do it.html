@@ -17647,6 +17647,30 @@ body.is-app-dark .ez-zoom-float {
           <label>存储状态</label>
           <div id="sqliteStatusRow" style="padding:9px 11px;border-radius:7px;border:1px solid var(--ui-rule);background:var(--ui-subtle);font-size:12.5px;color:var(--ui-ink);">检测存储引擎…</div>
         </div>
+        <div class="gs-field" id="gsGistSyncBox" style="padding:11px 12px;border-radius:8px;border:1px solid var(--ui-rule);background:var(--ui-subtle);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <label style="margin:0;font-weight:600;color:var(--ui-ink);">云端自动对齐（GitHub 私有 Gist · 0 元跨设备）</label>
+            <label style="margin:0;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ui-sub);cursor:pointer;">
+              <input type="checkbox" id="gsGistAutoChk" checked> 自动同步
+            </label>
+          </div>
+          <div class="gs-row-2" style="margin-bottom:8px;">
+            <div class="gs-field" style="margin:0;">
+              <label for="gsGistTokenInp" style="font-size:11.5px;">GitHub Token（仅需勾选 gist 权限）</label>
+              <input class="gs-inp" id="gsGistTokenInp" type="password" placeholder="ghp_... 或 github_pat_...">
+            </div>
+            <div class="gs-field" style="margin:0;">
+              <label for="gsGistIdInp" style="font-size:11.5px;">Gist ID（留空自动查找或新建）</label>
+              <input class="gs-inp" id="gsGistIdInp" type="text" placeholder="留空自动识别">
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <button class="gs-btn-sec" id="gsGistSyncNowBtn" type="button">立即双向同步</button>
+            <button class="gs-btn-sec" id="gsGistForcePushBtn" type="button" title="用当前设备数据强制覆盖云端（适合删掉标黄后同步）">本地覆盖云端</button>
+            <a href="https://github.com/settings/tokens/new?scopes=gist&description=LetsDoItSync" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--ui-accent,#1e46b8);text-decoration:none;margin-left:auto;">获取 Token ↗</a>
+          </div>
+          <div id="gsGistStatusText" style="margin-top:7px;font-size:11.5px;color:var(--ui-sub);line-height:1.45;">未配置 Token：填入后自动双向同步标黄、已学、筛选方案与全部自建/扩展词。</div>
+        </div>
         <div class="gs-field">
           <label>原句常用主题（快捷展开栏）</label>
           <div id="gsQuickThemesBox" class="gs-qtheme-box"></div>
@@ -18125,8 +18149,8 @@ body.is-app-dark .ez-zoom-float {
   var corpusLinksMap = {};
   try { customWordsList = JSON.parse(localStorage.getItem(LS_CUSTOM_WORDS) || "[]") || []; } catch (e) { customWordsList = []; }
   try { corpusLinksMap = JSON.parse(localStorage.getItem(LS_CORPUS_LINKS) || "{}") || {}; } catch (e) { corpusLinksMap = {}; }
-  function saveCustomWords() { try { localStorage.setItem(LS_CUSTOM_WORDS, JSON.stringify(customWordsList)); } catch (e) {} }
-  function saveCorpusLinks() { try { localStorage.setItem(LS_CORPUS_LINKS, JSON.stringify(corpusLinksMap)); } catch (e) {} }
+  function saveCustomWords() { try { localStorage.setItem(LS_CUSTOM_WORDS, JSON.stringify(customWordsList)); } catch (e) {} if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync(); }
+  function saveCorpusLinks() { try { localStorage.setItem(LS_CORPUS_LINKS, JSON.stringify(corpusLinksMap)); } catch (e) {} if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync(); }
   var pendingViewPos = null;
   var viewPosRestored = false;
   var PREVIEW_DEMO_DB = {"tags":["中考","高考","专升本","考研","CET4","CET6","专四","专八","雅思","托福","TOEFLJunior","GRE","SAT","GMAT","MBA","TOEIC","PTE","BEC","PETS","新概念","AWL","牛津3000","朗文3000","人文社科","商业法律","日常生活","必备4000","教材初中","教材高中","自考"],"words":[[2073,"adapt","英 /əˈdæpt/\n美 /əˈdæpt/","a·dapt","vi. vt. 适应<br>vt. 改造(以适应新情况)；改编","ad- (向、去) + aptare (调整、使合适，源自 aptus 适合的) → 画面“朝着某个标准或方向去调整、使之变得合适”→ 顺势引申为“适应；改造；改编”。<br><i class=b2>【记忆法】ad- + aptare（朝着某个标准或方向去调整、使之变得合适）→ 适应；改造；改编</i>",0,2526,[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,23,25,26,27,28,29],[["adapt to sth","适应","When children go to a different school, it usually takes them a while to adapt .\n孩子们转到新学校通常需要一段时间才能适应。","用法"],["adapt oneself to","使自己适应于…","It's amazing how soon you adapt.\n你这么快就适应了，真是令人惊奇。","用法"],["adapt to","（使）适应，（使）适合","When children go to a different school, it usually takes them a while to adapt .\n孩子们转到新学校通常需要一段时间才能适应。","短语动词"],["be adapted into","被改编成…","","短语动词"]],["<b class=b1>【vi. vt. 适应】adjust</b><i class=g1>(调整适应)；</i><b>acclimatize</b><i class=g1>(适应气候环境)；</i><b>accommodate</b><i class=g1>(顺应)；</i><b>habituate</b><i class=g1>(正式/使习惯)；</i><b>conform</b><i class=g1>(顺从)<br></i><b class=b1>【vt. 改造；改编】modify</b><i class=g1>(局部修改)；</i><b>alter</b><i class=g1>(改动)；</i><b>convert</b><i class=g1>(改装转变)；</i><b>redesign</b><i class=g1>(重新设计)；</i><b>tailor</b><i class=g1>(定制改造)；</i><b>rewrite</b><i class=g1>(改写)<br></i><b class=o1>【辨析】</b><i class=g3>adapt 强调为适应新环境或新用途而主动做出改变（如把小说改编为电影，或改造设备）；adjust 侧重微调以达到合适状态；modify 侧重小幅修改细节。</i>","一、v. 适应；改造（以适应新情况）；改编，改写<br>【动宾】be able/unable to / can/cannot / have to / must / need to adapt 能够/不得不/需要适应；adapt a novel / book / film 改编小说/把书改编成电影；adapt a building / vehicle / policy 改造建筑/改装车辆/调整政策；find it difficult / hard to adapt 觉得难以适应<br>【副词】successfully / well / quickly / easily / readily / accordingly adapt 成功/迅速/轻松/相应地适应<br>【介词】<b>adapt to sth</b> 适应…（如 <b>adapt to</b> the change / climate / college life 适应变化/气候/大学生活）；<b>adapt oneself to</b> 使自己适应于…；adapt sth for 为…改编/改造（如 adapt a novel for the stage 把小说改编成舞台剧；adapt a building for wheelchair accessibility 改造建筑以方便轮椅通行）；adapt sth from 改编自…<br>【短语】the ability to adapt 适应能力；specially adapted 特别改装的<br>【词组搭配】<b>adapt to sth</b> 适应；<b>adapt oneself to</b> 使自己适应于…<b><br><br>【初高中核心词组】<br>be adapted into</b>","【核心派生】<b>adapt</b> v. 适应，改造，改编；<b>adaptive</b> adj. 适应的，有适应力的；<b>adaptation</b> n. 适应，改编本；<b>adaptable</b> adj. 适应力强的 / <b>adaptability</b> n. 适应能力；adapted adj. 适应的，改编的<br>【设备/否定】<b>adaptor</b> / adapter n. 适配器，转接器；<b>maladapted</b> adj. 适应不良的","<b class=b1>【词根】apt </b>= 适合，贴合<i class=g1>（拉丁 adaptare 使适应 = ad-向 + aptare 使适合 ← aptus 恰当的）<br></i><b class=b1>【同根词】apt</b> adj. 恰当的/易于…的<i class=g1>(拉丁原词)；</i><b>aptitude</b> n. 天资/才能<i class=g2>；</i><b>attitude</b> n. 态度/姿势<i class=g1>(意大利语适应姿态)；</i><b>inept</b> adj. 笨拙的<i class=g1>(in-不+apt)；</i><b>ineptitude</b> n. 无能","一、词源传递路径<br>1610年代经由法语 adapter 直接借自拉丁语 adaptare（使适合、装配调整使贴合），由前缀 ad-（向、去）与动词 aptare（连接、使相配，派生自形容词 aptus“适合的”）合成。<br>二、词义演变脉络<br>1. 最初是及物动词，指工匠“修整器物使其与另一部件或新用途相匹配”，后引申为戏剧家“将小说或异国剧本删改重构以适合舞台演出（改编）”。<br>2. 19世纪达尔文演化论发表后，演化为不及物核心动词“生物或人类个体在环境剧变中主动调整自身习性以求生存（adapt to the environment）”。","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>adapted</b><i class=g2>｜过去分词 </i><b>adapted</b><i class=g2>｜现在分词 </i><b>adapting</b><i class=g2>｜三单 </i><b>adapts</b>"]],[1857,"adopt","英 /əˈdɒpt/\n美 /əˈdɑːpt/","a·dopt","vt. 采纳，采用；正式通过<br>vi. vt. 收养，领养","ad- (向、去) + optare (选择、愿望) → 画面“朝着某个目标去进行选择”→ 顺势引申为“采纳，采用；正式通过；收养，领养”。<br><i class=b2>【记忆法】ad- + optare（朝着某个目标去进行选择）→ 采纳，采用；正式通过；收养，领养</i>",0,1438,[1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,21,22,25,27,28,29],[],["<b class=b1>【vt. 采纳，采用，通过】embrace</b><i class=g1>(欣然接受)；</i><b>assume</b><i class=g1>(采取)；</i><b>espouse</b><i class=g1>(正式拥护)；</i><b>choose</b><i class=g1>(选择)；</i><b>approve</b><i class=g1>(批准通过)；</i><b>pass</b><i class=g1>(表决通过)｜反：reject；abandon<br>【v. 收养，领养】foster(寄养)；takein(收留)；raise(抚养)<br>【辨析】adopt 强调正式决定采纳某方法、政策或依法收养子女；adapt 意为“适应/改编”，注意勿混淆；embrace 带有热情积极接受新观念的意味。</i>","一、v. 采纳，采用；正式通过；选定<br>【动宾】tend to adopt 往往采用；decide to adopt 决定采用；be forced to adopt 被迫采用；adopt a new attitude / positive approach / policy / method 采取新态度/积极方法/政策/办法；adopt a resolution / report / regulation 正式通过决议/报告/规定；adopt a suggestion / nickname 采纳建议/使用绰号；adopt sth as one&#x27;s own 把某物据为己有/采纳为己用<br>【副词】formally / officially / unanimously adopt 正式采用/官方采纳/一致通过<br>【介词】adopt towards 对…采用；adopt as 选定为，推举为（如 adopt sb as a candidate 推举某人为候选人；adopt teaching as a profession 以教师为职业）<br><br>二、v. 收养，领养<br>【动宾】adopt a child / baby / orphan 收养孩子/婴儿/孤儿；decide to adopt 决定收养<br>【副词】legally adopt 合法收养<br>【介词】adopt as 收养为（如 adopt the child as their heir / their own 收养该孩子为继承人/视同己出）<br>【短语】have sb adopted 将某人交与别人收养；be adopted as an infant 婴儿时期就被收养","【采纳/收养】<b>adopt</b> v. 采纳，采用；收养；<b>adopted</b> adj. 收养的；<b>adoptive</b> adj. 收养关系的；adoptable adj. 可采纳/收养的<br>【名词衍生】<b>adoption</b> n. 采纳；收养；adoptee n. 被收养者；adopter n. 采纳者，收养人","<b class=b1>【词根】opt </b>= 选择，希望<i class=g1>（拉丁 adoptare 挑选归己 = ad-向 + optare 选择）<br></i><b class=b1>【同根词】opt</b> vi. 选择<i class=g2>；</i><b>option</b> n. 选项/选择权<i class=g2>；</i><b>optional</b> adj. 可选的<i class=g2>；</i><b>optimism</b> n. 乐观主义<i class=g1>(←拉丁optimus最佳)；</i><b>optimal</b> adj. 最佳的<i class=g2>；</i><b>co-opt</b> vt. 增选/拉拢<i class=g1>(co-共+opt)</i>","一、词源传递路径<br>1500年左右经法语 adopter 借自拉丁语 adoptare（挑选出来作为自己的继承人、收为养子），由前缀 ad-（向自己）+ optare（选择）构成。<br>（牛津词源核验：Late 15th century: via French from Latin adoptare, from ad- &#x27;to&#x27; + optare &#x27;choose&#x27;. option from mid 16th century: This goes back to Latin optare ‘choose’. Keep your options open is only recorded from the 1960s. You choose a specific child to adopt (Late Middle English) and this comes from the related word adopatare ‘choose for yourself’.）<br>二、词义演变脉络<br>1. 古罗马元老与皇帝常在没有亲生儿子或亲生子不成器时，通过正式法律程序从家族或功臣中“挑选（optare）一名优秀青年立为合法养子继承大统（如凯撒收养屋大维）”，这就是 adopt 的最初起源！<br>2. 16世纪末起，将“把非亲生的孩子接纳为己出”引申为在工作中“把别人的好主意、新技术、新风俗或议案接纳过来为我所用（采纳、正式通过）”。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>adopted</b><i class=g2>｜过去分词 </i><b>adopted</b><i class=g2>｜现在分词 </i><b>adopting</b><i class=g2>｜三单 </i><b>adopts</b>"]],[12228,"adept","英 /əˈdept/\n美 /əˈdept/","adept","adj.内行的，熟练的<br>n.行家里手","来自拉丁语 adeptus（意为达到、获得），由 ad- (向，去) + apiscere (获得、达到) 的过去分词演变而来 → 画面“已被引导并到达了内部”→ 顺势引申为“内行的，熟练的；行家里手”。<br><i class=b2>【记忆法】来自拉丁语 adeptus，由 ad- +（已被引导并到达了内部）→ 内行的，熟练的；行家里手</i>",0,8869,[7,8,9,11,12,13,28],[["be adept at sth","对…熟练的","Melissa quickly became adept at predicting his moods.\n很快梅莉莎就学会了预测他的情绪。","用法"]],["<b class=b1>【adj. 熟练的/内行的】skilled</b><i class=g1>(熟练的)；</i><b>proficient</b><i class=g1>(精通的)；</i><b>expert</b><i class=g1>(专家级的)；</i><b>accomplished</b><i class=g1>(造诣深厚的)；</i><b>deft</b><i class=g1>(灵巧的)；</i><b>adroit</b><i class=g1>(机敏娴熟的)｜反：inept(笨拙无能的)；clumsy；unskilled<br>【n. 行家里手/能手】expert(专家)；master(大师)；virtuoso(艺术大师)；specialist(行家)<br>【辨析】adept常接at/in，强调经过长期磨练而游刃有余、得心应手（如adept at negotiating）；proficient侧重达到扎实胜任的标准；deft偏重手法轻巧敏捷。</i>","一、adj. 内行的，熟练的，擅长的<br>【系动】be / seem adept 熟练/内行/显得熟练；become adept 变得熟练/变得擅长<br>【副词】extremely / highly / very adept 极其擅长/非常熟练；quite adept 相当熟练/相当内行；politically adept 政治老练的<br>【名搭】adept guitar player 吉他高手；adept negotiator 老练的谈判者<br>【介词】adept at / in sth 擅长某事/精通某方面；adept at / in doing sth 善于做某事<br>【词组搭配】<b>be adept at sth</b> 对…熟练的<br><br>二、n. 行家里手，能手，专家<br>【介词】an adept at / in sth 某方面的行家里手；an adept at doing sth 做某事的能手","【词族】<b>adept</b> adj. 熟练的 / n. 内行；<b>adeptness</b> n. 熟练；adeptly adv. 熟练地","<b class=b1>【词根】</b>ad-<i class=g1>(向)</i> + ept / apt = 达到，适合，连接<i class=g1>（拉丁 adeptus 达到/精通 ← adipisci 获得 ← apere 契合）<br></i><b class=b1>【适合/能力】apt</b> adj. 恰当/易于的<i class=g2>；</i><b>adapt</b> v. 适应<i class=g1>(ad向+apt合)；</i><b>aptitude</b> n. 天资/才能<i class=g2>；</i><b>attitude</b> n. 态度<i class=g1>(原指合宜姿态)；</i><b>inept</b> adj. 拙劣的<i class=g1>(in不+ept合)；</i><b>couple</b> n. 一对<i class=g1>(拉丁copula连接=co+ap)<br></i><b class=r1>【易混排雷】</b><i class=g3>adopt（收养/采纳，词根 opt- 选择，与 option 同源）与 adept/adapt 仅一元音之差，词源不同</i>","一、词源传递路径<br>源自原始印欧语词根 ap-（伸手抓到、达到）→ 拉丁语前缀 ad-（达到）+ apisci（抓取、取得）→ 拉丁语动词 adipisci（努力追求并成功获得）的过去分词 adeptus→ 1660年代借入英语。<br>（牛津词源核验：Mid 17th century: from Latin adeptus &#x27;achieved&#x27;, past participle of adipisci &#x27;obtain, attain&#x27;.）<br>二、词义演变脉络<br>1. 在中世纪与文艺复兴时期的欧洲炼金术（alchemy）中，炼金术士自称为 adeptus（名词 adept），意为“已经参透宇宙奥秘、成功掌握点石成金之术的得道高人”。<br>2. 17世纪末褪去神秘炼金术色彩，转为通用褒义形容词，专指在某项技艺、手腕或领域“造诣深厚的、驾轻就熟的、极其擅长的”。<br>来源：ODE Living Online","<b class=b1>【名词】</b><i class=g1>复数 </i><b>adepts【形容词】比较级 adepter｜最高级 adeptest</b>"]],[3460,"apart","英 /əˈpɑːt/\n美 /əˈpɑːrt/","a·part","adv. 相距；分离；成碎片；除外","前缀 a- (在…状态中，源自拉丁语 ad-) + part (部分，源自拉丁语 pars) → 画面“分成部分地，处于分开的成份状态”→ 顺势引申为“相距；分离；成碎片”。<br><i class=b2>【记忆法】前缀 a- + part（分成部分地，处于分开的成份状态）→ 相距；分离；成碎片</i>",0,1715,[0,1,2,3,4,5,6,8,12,14,15,16,18,21,22,25,26,27,28,29],[["tell A and B apart","把A和B区分开","I can still only tell Mark and Dave apart by the colour of their shoes!\n我仍然只能根据鞋子的颜色来区分马克和戴夫！","用法"],["apart from","除…以外；除了…还","I've finished apart from the last question.\n除了最后一道题，我全做完了。","短语"],["rip sth apart","(突然或猛烈地) 把...撕碎，撕裂","an article that rips apart the mayor's plan\n严厉批评市长计划的文章","搭配"],["set apart","使与众不同","Her unusual lifestyle set her apart as a child.\n小时候﹐她独特的生活方式令她显得与众不同。","短语动词"],["tell something apart","区分，辨别","","短语动词"],["tell ... apart","把…区分开；分辨…","I can't tell the twins apart (= see the difference between them) .\n我分不出这一对双胞胎中谁是谁。","短语动词"],["set sb. apart","使某人与众不同；使某人脱颖而出","Her unusual lifestyle set her apart as a child.\n小时候﹐她独特的生活方式令她显得与众不同。","短语动词"],["set sth. apart","使某物与众不同；将某物留作专用","Her unusual lifestyle set her apart as a child.\n小时候﹐她独特的生活方式令她显得与众不同。","短语动词"]],["<b class=b1>【adv. 相距/分离/成碎片】separately</b><i class=g1>(各自地)；</i><b>aside</b><i class=g1>(在一旁)；</i><b>independently</b><i class=g1>(独立地)；</i><b>away</b><i class=g1>(相隔)；</i><b>topieces(成碎片)｜反：together(一起)<br>【adv. 除外(常作apart from)】except(除了)；excluding(不包括)；besides(除…之外还有)；asidefrom(除…以外)<br>【辨析】apart强调空间、时间上的间隔分离或人际疏离（live apart分居），也可表示拆散成碎片（fall apart）；apart from既可表“除…之外（排除）”，也可表“除…之外还（包含）”。</b>","一、adv. 相距；分离；成碎片；除外<br>【短语】<b>apart from</b> 除……以外；除了……还；two miles / six feet apart 相距两英里/六英尺；two days / five years apart 相隔两天/五年；<b>tell A and B apart</b> 把A和B区分开；<b>rip sth apart</b> （突然或猛烈地）把……撕碎，撕裂；fall / come apart 散架，崩溃；come apart at the seams 彻底崩溃，分崩离析；drift / grow apart 逐渐疏远；live apart 分居；keep apart 保持距离；pull / take / tear apart 拆开/撕碎；pick sth apart 挑剔，批驳；<b>set apart</b> 使与众不同；a breed apart 与众不同的一类人<br>【习语】be poles / worlds / miles apart 截然不同，天壤之别；joking apart 言归正传，说正经的<b><br><br>【初高中核心词组】<br>tell something apart</b> 区分，辨别；<b>set sb. apart</b>；<b>set sth. apart</b>","【词族】<b>apart</b> adv. 相距，分离，成碎片；<b>apartment</b> n. 公寓，套房；apartness n. 分离，隔绝","<b class=b1>【词根】part / port </b>= 部分，分开<i class=g1>（拉丁 a parte 在一旁 ← pars/partis 部分；apart = a在 + part一旁）<br></i><b class=b1>【分离与部门】part</b> n./v. 部分/分开<i class=g2>；</i><b>partial</b> adj. 部分的/偏心的<i class=g2>；</i><b>party</b> n. 政党/派对<i class=g2>；</i><b>depart</b> v. 离开<i class=g1>(de离+part)；</i><b>department</b> n. 部门<i class=g2>；</i><b>compartment</b> n. 隔间<i class=g2>；</i><b>impart</b> v. 传授<i class=g1>(im入+part分给)；</i><b>participate</b> v. 参与<i class=g1>(part+cip拿一份)<br></i><b class=b1>【份额支系 port】portion</b> n. 一份/部分<i class=g2>；</i><b>proportion</b> n. 比例<i class=g1>(pro按+portion)</i>","一、词源传递路径<br>该词于 14 世纪晚期从古法语引入英语，完整溯源链条为：<br>*原始印欧语 *pere-（分配） → 拉丁语 pars（部分，宾格 partem） + ad（向、往） → 古法语 a part（向一侧、单独地） → 中古英语 apart → 现代英语 apart*<br>核心本义为「拨向一旁、与其余部分分开」。<br>（牛津词源核验：Late Middle English: from Old French, from Latin a parte &#x27;at the side&#x27;. part from Old English: This is from Latin pars, part - ‘part’, the same Latin source that gave us depart (Middle English); particle (Late Middle English); particular (Late Middle English) ‘small part’ with the sense ‘attentive to detail’ developing E17th; participate ‘take part in’ (early 16th century); partisan (mid 16th century) ‘one who takes the part of’; partition (Late Middle English) ‘something that divides into parts’; and party (Middle English). This last was originally used in the sense of a political party, and only developed the social gathering sense in the early 18th century. Latin a parte ‘at the side’ gives us apart (Late Middle English), and via French, apartment (mid 17th century), while Latin impartare ‘give a share of’ gives us impart (Late Middle English) and impartial (late 16th century).）<br>二、词义演变脉络<br>1. 14 世纪晚期进入英语时即指空间上的「在一旁、分离、相距」，强调个体与整体的隔开。<br>2. 随后由物理上的「拆开、裂开」发展出「成碎片、解体」（如 fall apart）。<br>3. 进一步用于逻辑排除关系（如 apart from），表示「除外、撇开…不谈」。<br>来源：ODE Living Online","<i class=g1>无</i>"]],[553,"affect","英 /əˈfekt/\n美 /əˈfekt/","af·fect","vt.影响；(疾病)侵袭；打动；假装","ad- (向、朝向) + facere (做、制造) → 画面“朝着某个方向去做、去施加动作”→ 顺势引申为“影响；侵袭；打动”。<br><i class=b2>【记忆法】ad- + facere（朝着某个方向去做、去施加动作）→ 影响；侵袭；打动</i>",0,856,[0,1,2,3,4,5,6,7,8,9,10,12,14,15,16,17,18,20,21,22,23,26,27,28,29],[],["<b class=b1>【vt. 影响】influence</b><i class=g1>(潜移默化影响)；</i><b>impact</b><i class=g1>(产生强烈冲击)；</i><b>acton(作用于)；colour(带色彩地影响)；condition(制约)<br>【vt. (疾病)侵袭】attack；infect(感染)；strike(突发侵袭)；afflict(折磨)<br>【vt. 打动，使难过】touch(触动)；move(感动)；upset(使心烦)；trouble(困扰)；overwhelm(压倒)<br>【vt. 假装(正式)】feign(佯装)；pretend(假装)；puton(装出)；simulate(模仿)<br>【辨析】affect 是动词，泛指直接产生变化或不良影响（如疾病、气候）；influence 侧重长期、间接的潜移默化影响；effect 作动词时意为“实现/促成”，不可与 affect 混淆。</b>","一、vt. 影响；（疾病）侵袭；打动；假装<br>【动宾】affect one&#x27;s health 影响健康；affect the crops 影响农作物；affect the value 影响价值；affect millions of people 影响数百万人；be likely to affect 很可能影响；be affected by drought 受旱灾影响；be affected with high fever 发高烧；affect not to hear 假装没听见<br>【副词】greatly affect 极大影响；materially affect 实质性影响；radically affect 彻底影响；significantly affect 显著影响；deeply affect 深深打动；profoundly affect 产生深远影响；strongly affect 强烈影响；adversely affect 产生不利影响；barely affect 几乎不影响；hardly affect 几乎没有影响；not unduly affect 未造成过度影响；slightly affect 略有影响；clearly affect 明显影响<br>【修饰】worst-affected areas 受影响最严重的地区","【影响/情感】<b>affect</b> vt. 影响；侵袭；打动；假装；<b>affective</b> adj. 情感的；<b>affection</b> n. 喜爱，感情；<b>affectionate</b> adj. 深情的<br>【做作/疏远】<b>affected</b> adj. 做作的；受影响的；<b>affectation</b> n. 做作，装腔作势；<b>unaffected</b> adj. 自然的；未受影响的；<b>disaffect</b> vt. 使不满，使疏远；<b>disaffected</b> adj. 不满的","<b class=b1>【词根】fect / fac / fact / fic </b>= 做，制造，作用于<i class=g1>（拉丁 afficere 影响/作用于 ← ad- 向 + facere 做 ← PIE dhe- 放置，做）<br></i><b class=b1>【影响/效能】efficient</b> adj. 高效的<i class=g1>(ef出+fic做出成果)；</i><b>sufficient</b> adj. 充足的<i class=g1>(suf下+fic)；</i><b>perfect</b> adj. 完美的<i class=g1>(per全+fect)；</i><b>infection</b> n. 传染<i class=g1>(in入+fect浸染)；</i><b>profit</b> n. 利润<i class=g1>(pro前+fit进益)；</i><b>office</b> n. 办公室/要职<i class=g1>(op工作+fic)<br></i><b class=b1>【制造/形态】fact</b> n. 事实<i class=g2>；</i><b>feature</b> n. 特征/五官<i class=g2>；</i><b>fashion</b> n. 时尚<i class=g2>；</i><b>manufacture</b> vt. 制造<i class=g2>；</i><b>defeat</b> vt. 击败<i class=g2>；</i><b>feasible</b> adj. 可行的<br><b class=r1>【易混排雷】</b><i class=g3>effect(效果/影响，ex出+fect做出结果)多作名词，affect(影响/感动，af向+fect作用于)多作动词，二者同根但前缀与词性有别</i>","一、词源传递路径<br>拉丁语 afficere（对……施加影响、打动、采取某种态度，由 ad-“朝向” + facere“做”构成）的过去分词 affectus → 古法语 affecter（假装、喜爱）→ 14世纪末进入英语，写作 affect。<br>（牛津词源核验：Late Middle English (in the sense &#x27;attack as a disease&#x27;): from French affecter or Latin affect- &#x27;influenced, affected&#x27;, from the verb afficere (see affect 2 ).）<br>二、词义演变脉络<br>1. 最初通过法语带来两层看似相反的含义：一是“内心真切地喜爱或被打动”（由此产生 affection 喜爱）；二是“刻意做出某种姿态或腔调，即装腔作势、假装”。<br>2. 17世纪起受拉丁语本义影响，确立了现代最核心的动词义：“对人或事物产生客观影响或改变（affect the climate）”。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>affected</b><i class=g2>｜过去分词 </i><b>affected</b><i class=g2>｜现在分词 </i><b>affecting</b><i class=g2>｜三单 </i><b>affects</b>"]],[2937,"effect","英 /ɪˈfekt/\n美 /ɪˈfekt/","ef·fect","n.影响，结果；特效，效果；财产<br>vt.引起，使发生","ex- (向外、彻底) + efficere (out + facere，意为完成、造出) → 画面“彻底地做出来、完全创造出来”→ 顺势引申为“影响，结果；特效，效果；财产”。<br><i class=b2>【记忆法】ex- + efficere（彻底地做出来、完全创造出来）→ 影响，结果；特效，效果；财产</i>",0,383,[0,1,2,3,4,5,8,9,10,14,15,16,17,18,19,21,22,23,26,27,28,29],[["have an effect on","对…有影响","Modern farming methods can have an adverse effect on the environment.\n现代农业耕作方法可能对环境造成负面影响。","搭配"],["come into effect","生效，开始实施","The law went/came into effect today.\n这项法律今日起生效。","习语"],["in effect","实际上，事实上；(法律或规则)在实施中，有效","The change in policy had little effect on most people.\n政策的改变对多数人几乎没有影响。","习语"],["take effect","开始起作用，见效","He was able to stop taking the drug without ill effect .\n他能够停药而且不会有不良反应。","习语"],["put sth into effect","使生效，实行，实施","The recommendations will soon be put into effect.\n这些建议即将付诸实施。","习语"],["greenhouse effect","n.温室效应","Rising carbon emissions have intensified the global greenhouse effect.\n不断增加的碳排放加剧了全球温室效应。","名词"],["to the effect","大意是，意思是","He left a note to the effect that he would not be coming back.\n他留下一张字条，大意是他不回来了。","习语"]],["<b class=b1>【n. 影响/结果/效果】impact</b><i class=g1>(强烈冲击)；</i><b>influence</b><i class=g1>(潜移默化的影响)；</i><b>result</b><i class=g1>(结果)；</i><b>consequence</b><i class=g1>(后果)；</i><b>outcome</b><i class=g1>(最终结果)；</i><b>impression</b><i class=g1>(观感效果)｜反：cause<br>【n. 财产/随身物品】belongings(财物)；possessions(所有物)；personaleffects(私人物品)<br>【vt. 引起/使发生】achieve(正式/促成)；accomplish(实现)；bringabout(引起)；cause(导致)<br>【辨析】effect作名词指由某原因直接引发的变化或效果；impact强调突发且强有力的冲击；influence指持续渐进的潜移默化影响；作动词时effect偏正式，意为“促成/实现”（勿与affect“影响”混淆）。</i>","一、n. 影响，结果，效果，作用；特效；财产（复数）<br>【动宾】<b>have an effect on</b> 对…有影响；bring about / exert / produce an effect 产生效果/施加影响；have the effect of doing sth 起到做某事的效果；feel / experience / suffer (from) the effect 感受到/遭受影响；recover from the effect 从影响中恢复；cushion / lessen / reduce an effect 缓冲/减轻影响；achieve / create / give (sth) an effect 达到/营造效果；enhance / heighten an effect 增强效果；mar / negate / nullify / spoil an effect 破坏/抵消效果；sleep off the effect 睡一觉消解药效/酒劲<br>【修饰】adverse / deleterious / harmful / lethal effect 不利/有害/致命影响；beneficial / positive / salutary effect 有益/积极作用；decisive / dramatic / far-reaching / important / profound effect 决定性/剧烈/深远/重大影响；marginal / minimal / modest / negligible / limited effect 微小/微不足道/有限的影响；chief / main / major / principal / net / overall / practical effect 主要/净/总体/实际效果；calculated / cumulative / desired / hypnotic / maximum / optimum / immediate effect 蓄意/累积/预期/催眠/最佳/立竿见影的效果；domino / halo / knock-on / placebo / retroactive / ripple / side / snowball effect 多米诺/光环/连锁/安慰剂/追溯/涟漪/副/滚雪球效应；<b>greenhouse effect</b> 温室效应；special / audio / cinematic / optical / sound / visual effects 特效/音效/电影效果/光学/视觉效果；personal effects 个人财物<br>【主谓】an effect spreads / lasts 影响扩散/持续；an effect wears off 药效/影响逐渐消退<br>【介词】for ... effect 为了制造…效果；to ... effect 产生…效果；with ... effect 带有…效果；effect on / upon 对…的影响；with effect from 自…起生效<br>【短语】cause and effect 因果关系；to little / no effect 收效甚微/毫无效果<br>【习语】<b>come into effect</b> 生效，开始实施；go into effect 开始生效；<b>take effect</b> 开始起作用，见效；<b>put sth into effect</b> 使生效，实行，实施；bring sth into effect 使生效；<b>in effect</b> 实际上，事实上，（法律或规则）在实施中，有效；<b>to the effect</b> 大意是，意思是（如 <b>to the effect</b> that ... 大意是…；words to that effect 诸如此类的话）<br><br>二、v. 引起，使发生，实现，达成<br>【动宾】effect a change / compromise / reform / recovery 实现变革/达成妥协/促成改革/促使康复","【效果/有效系】<b>effect</b> n. 影响；效果 v. 引起；<b>effective</b> adj. 有效的；生效的 / <b>effectively</b> adv. 有效地 / <b>effectiveness</b> n. 有效性；<b>effectual</b> adj. 奏效的；<b>side-effect</b> n. 副作用<br>【无效系】<b>ineffective</b> adj. 无效的 / ineffectively adv. 无效地 / <b>ineffectiveness</b> n. 无效；<b>ineffectual</b> adj. 无效的；无能的","<b class=b1>【词根】fect / fact / fic </b>= 做，制造<i class=g1>（拉丁 facere/factus 做；ef- 彻底/出来 + fect 做 → 做出来的效果）<br></i><b class=b1>【影响/缺陷】affect</b> v.影响<i class=g1>(af向+fect做)；</i><b>affection</b> n.喜爱<i class=g2>；</i><b>defect</b> n.缺陷<i class=g1>(de去+fect)；</i><b>infect</b> v.感染<i class=g1>(in入+fect浸染)；</i><b>perfect</b> adj.完美的<i class=g1>(per全+fect)；</i><b>defeat</b> v.击败<i class=g1>(de毁+feat做)<br></i><b class=b1>【效率/制作】efficient</b> adj.高效的<i class=g1>(ef出+fic做)；</i><b>efficiency</b> n.效率<i class=g2>；</i><b>sufficient</b> adj.足够的<i class=g1>(suf下+fic)；</i><b>proficient</b> adj.熟练的<i class=g2>；</i><b>fact</b> n.事实<i class=g2>；</i><b>factor</b> n.因素<i class=g2>；</i><b>manufacture</b> v.制造<i class=g1>(manu手+fact)；</i><b>feasible</b> adj.可行的<i class=g2>；</i><b>facilitate</b> v.促进<i class=g2>；</i><b>sacrifice</b> n./v.牺牲","一、词源传递路径<br>该词于14世纪中叶经由古法语 efet（结果、完成），源自拉丁语 effectus（完成、成就、结果），为动词 efficere（做成、实现）的过去分词词干，由前缀 ex-（彻底、向外）与动词 facere（做，← PIE *dhe-）复合而成。完整溯源链条为：<br>*原始印欧语 *dhe-（做） → 拉丁语 efficere / effectus（彻底做成、结果） → 古法语 efet → 中古英语 effect → 现代英语 effect*<br>核心本义为「彻底做出的结果或效能」。<br>（牛津词源核验：Late Middle English: from Old French, or from Latin effectus, from efficere &#x27;accomplish&#x27;, from ex- &#x27;out, thoroughly&#x27; + facere &#x27;do, make&#x27;. sense 3 of the noun, &#x27;personal belongings&#x27;, arose from the obsolete sense &#x27;something acquired on completion of an action&#x27;. Effect ‘result, consequence’ from Latin effectus, from efficere ‘accomplish, work out’, formed from ex - ‘out, thoroughly’ and facere ‘do’. Its negative is defect (Late Middle English), while deficit (late 18th century) is from Latin deficit ‘it is lacking’, from the verb deficere. The Latin word was used formerly in inventories to record what was missing. Feckless (late 16th century) ‘lacking in efficiency or vitality’ is based on Scots and northern English dialect feck, a shortening of effeck, a variant of effect.）<br>二、词义演变脉络<br>1. 14世纪末由“行动的完成”引申为事物运作产生的“影响，结果”，并衍生出动词义“引起，使发生”（对应释义「影响，结果；引起，使发生」）。<br>2. 18世纪起（1736年）指在观者心中留下的印象，1881年扩展为舞台或影视的“特效，效果”；复数 effects 则沿袭“所造就/持有的动产”之义，指个人“财产”（对应释义「特效，效果；财产」）。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>effected</b><i class=g2>｜过去分词 </i><b>effected</b><i class=g2>｜现在分词 </i><b>effecting</b><i class=g2>｜三单 </i><b>effects【名词】复数 effects</b>"]],[3330,"infect","英 /ɪnˈfekt/\n美 /ɪnˈfekt/","in·fect","vt.传染，使感染；(情绪等)感染","in- (进入、向内) + facere (做、制作) → 画面“在内部做手脚、使其发生变化”→ 顺势引申为“传染，使感染；感染”。<br><i class=b2>【记忆法】in- + facere（在内部做手脚、使其发生变化）→ 传染，使感染；感染</i>",0,4476,[1,2,3,4,5,6,8,9,10,11,13,14,16,17,18,19,21,25,26,28,29],[["infect… with sth","使…感染(疾病、电脑病毒)；使…受（情绪等的）感染","to infect somebody with a cold\n传染某人感冒","用法"]],["<b class=b1>【vt. 传染/使感染】contaminate</b><i class=g1>(污染)；</i><b>taint</b><i class=g1>(沾染)；</i><b>pollute</b><i class=g1>(污染)；</i><b>blight</b><i class=g1>(使受病害)；</i><b>spreadto(传染给)｜反：disinfect(消毒)；sterilize(灭菌)<br>【vt. (情绪等)感染】affect(影响)；inspire(激发)；influence(影响)；touch(触动)；animate(鼓舞)<br>【辨析】infect专指细菌、病毒侵入人、动植物或电脑系统致病，引申为情绪或思想的感染力；contaminate侧重有毒或肮脏物质混入水、食物、空气造成污染。</b>","一、v. 传染，使感染（疾病、电脑病毒）；（情绪等）感染；污染，腐蚀<br>【动宾】infect people / animals / plants / a computer 感染人群/动植物/电脑；infect water 污染水源<br>【介词】<b>infect… with sth</b> 使……感染（疾病、电脑病毒），使……受（情绪等的）感染；be infected with / by 感染了（病毒、病菌等）<br>【修饰】infected person / area / wound 受感染者/疫区/感染伤口<br>【词组搭配】<b>infect… with sth</b> 使……感染(疾病、电脑病毒)；使……受（情绪等的）感染","【感染核心】<b>infect</b> v. 传染，感染；<b>infection</b> n. 感染，传染病；<b>infectious</b> adj. 传染性的，有感染力的；<b>infected</b> adj. 受感染的；infectiously adv. 富有感染力地；uninfected adj. 未受感染的；reinfection n. 再次感染<br>【消毒系】<b>disinfect</b> v. 消毒，杀毒；<b>disinfectant</b> n. 消毒剂；disinfection n. 消毒","<b class=b1>【词根】fac / fec / fic / fit </b>= 做，制造，放入<i class=g1>（拉丁 facere 做；infect 原指浸入/染上）<br></i><b class=b1>【做与结果】affect</b> v. 影响<i class=g1>(af向+fect做)；</i><b>effect</b> n. 效果<i class=g1>(ef出+fect)；</i><b>perfect</b> adj. 完美的<i class=g1>(per完全+fect)；</i><b>defect</b> n. 缺陷<i class=g1>(de脱离+fect)；</i><b>factor</b> n. 因素<i class=g1>(做事者)；</i><b>manufacture</b> v. 制造<i class=g1>(manu手+fact)<br></i><b class=b1>【效率与能力】efficient</b> adj. 高效的<i class=g1>(ef出+fic)；</i><b>sufficient</b> adj. 充足的<i class=g1>(suf下+fic)；</i><b>proficient</b> adj. 精通的<i class=g1>(pro前+fic)；</i><b>facility</b> n. 设施/便利<i class=g1>(fac容易)；</i><b>feasible</b> adj. 可行的<i class=g1>(法语变体)<br></i><b class=b1>【利益与技艺】profit</b> n. 利润<i class=g1>(pro前+fit做)；</i><b>defeat</b> v. 击败<i class=g1>(de反+feat做)；</i><b>feat</b> n. 功绩<i class=g2>；</i><b>fashion</b> n. 时尚<i class=g1>(原指制作方式)；</i><b>sacrifice</b> n. 牺牲<i class=g1>(sacr神圣+fic做)<br></i><b class=r1>【易混排雷】</b><i class=g3>figure/fiction（拉丁 fingere 捏造/塑形）与 facere 并非同一词根。</i>","一、词源传递路径<br>该词于 14 世纪末进入英语，源自拉丁语动词 inficere（染色、浸染、败坏、毒害）的过去分词 infectus，字面意为「放入、浸入」，由前缀 in-（进入）和词根 facere（做、放）构成。完整溯源链条为：<br>*原始印欧语 *dhe-（放置） → 拉丁语 facere（做、放） → 拉丁语 inficere（浸染、败坏） → 拉丁语 infectus → 现代英语 infect*<br>核心本义为「将物质浸入其中使其染色或变质」。<br>（牛津词源核验：Late Middle English: from Latin infect- &#x27;tainted&#x27;, from the verb inficere, from in- &#x27;into&#x27; + facere &#x27;put, do&#x27;. The words infect and infection (Late Middle English) are both from Latin inficere ‘to taint, dip in’, from in - ‘into’ and facere ‘put, do’.）<br>二、词义演变脉络<br>1. 传染，使感染：中古英语早期曾偶尔保留「染色、变暗」的中性义，但很快就沿用拉丁语的贬义引申，专门指「使充满病菌、污染、传染疾病」。<br>2. （情绪等）感染：由「在道德或精神上腐化、影响他人」的抽象用法进一步演化，在现代英语中常指情绪、笑声或热情在人群中的「感染、传递」。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>infected</b><i class=g2>｜过去分词 </i><b>infected</b><i class=g2>｜现在分词 </i><b>infecting</b><i class=g2>｜三单 </i><b>infects</b>"]],[2575,"defect","英 /ˈdiːfekt/\n美 /ˈdiːfekt/","de·fect","n.缺点，缺陷，瑕疵<br>vi.背叛，变节，倒戈","de- (离开，偏离) + facere (做，制造) → 画面“做未做好，从应有的完好状态中脱离出去”→ 顺势引申为“缺点，缺陷，瑕疵；背叛，变节，倒戈”。<br><i class=b2>【记忆法】de- + facere（做未做好，从应有的完好状态中脱离出去）→ 缺点，缺陷，瑕疵；背叛，变节，倒戈</i>",0,5098,[1,3,4,5,6,7,8,9,10,11,12,15,17,18,26,28,29],[],["<b class=b1>【n. 缺陷瑕疵】flaw</b><i class=g1>(瑕疵/漏洞)；</i><b>fault</b><i class=g1>(故障/毛病)；</i><b>imperfection</b><i class=g1>(不完美)；</i><b>bug</b><i class=g1>(程序漏洞)；</i><b>glitch</b><i class=g1>(小故障)；</i><b>weakness</b><i class=g1>(弱点)；</i><b>shortcoming</b><i class=g1>(缺点)｜反：perfection；strength<br>【vi. 叛变倒戈】desert(逃跑背叛)；betray(背叛)；turntraitor(叛变)；goovertotheenemy(投敌)<br>【辨析】defect偏正式，常指产品制造、生理发育或制度结构中固有的缺陷；flaw多指美玉上的瑕疵或论证、性格上的根本漏洞；fault常指机械故障或人为过错；bug和glitch多用于软件与电子设备。</i>","一、n. 缺点，缺陷，瑕疵<br>【动宾】contain / have / suffer from a defect 有缺陷/受缺陷困扰；find a defect 发现缺陷；correct / cure / remedy / repair a defect 纠正/弥补/修复缺陷<br>【修饰】fundamental / glaring / important / major / serious defect 根本/显而易见/重大/严重缺陷；minor / slight / small defect 轻微瑕疵；birth / congenital / genetic / inherited / heart / hearing / mental / physical / speech defect 先天/遗传/心脏/听力/精神/身体/语言缺陷；building / mechanical / structural defect 建筑/机械/结构缺陷<br>【介词】defect in / of 在…方面的缺陷；free from defect 毫无瑕疵<br><br>二、vi. 背叛，变节，倒戈，叛逃<br>【介词】defect from sth 背叛/脱离（军队、国家等）；defect to sth 叛逃/投奔（敌方、另一国等）","【词族】<b>defect</b> n. 缺陷，缺点 / v. 叛逃，变节；<b>defective</b> adj. 有缺陷的；<b>defector</b> n. 叛逃者；<b>defection</b> n. 叛逃，变节","<b class=b1>【词根】fac / fact / fec / fect / fic / fit </b>= 做，制造<i class=g1>（拉丁 facere 做 ← PIE dhe- 放置、做）<br></i><b class=b1>【影响·成效】affect</b> v. 影响<i class=g1>(af-朝+fect做)；</i><b>affection</b> n. 喜爱<i class=g2>；</i><b>effect</b> n. 效果<i class=g1>(ef-出+fect做)；</i><b>efficient</b> adj. 高效的<i class=g2>；</i><b>sufficient</b> adj. 充足的<i class=g1>(suf-在下面+fic做)；</i><b>perfect</b> adj. 完美的<i class=g1>(per-彻底+fect做)；</i><b>profit</b> n. 利润<i class=g1>(pro-向前+fit做)<br></i><b class=b1>【制作·促成】manufacture</b> v. 制造<i class=g1>(manu手+fact做)；</i><b>facilitate</b> v. 促进<i class=g1>(facil易做的)；</i><b>feasible</b> adj. 可行的<i class=g1>(法语变体)；</i><b>feature</b> n. 特征<i class=g2>；</i><b>fashion</b> n. 时尚<i class=g2>；</i><b>sacrifice</b> n./v. 牺牲<i class=g1>(sacri神圣+fic做)<br></i><b class=b1>【感染·挫败】infect</b> v. 感染<i class=g1>(in-入+fect做)；</i><b>infection</b> n. 感染<i class=g2>；</i><b>defeat</b> v./n. 击败<i class=g1>(de-毁+feat做)；benefaction</i> n. 善行<i class=g1>(bene好+fact做)<br></i><b class=r1>【易混排雷】</b><i class=g3>defect(缺陷 ← de-+facere 做)与 figure/fiction(捏造 ← 拉丁 fingere)不同源；defect 作动词指“背叛、变节”，字面为“做偏离了”</i>","一、词源传递路径<br>该词于15世纪初进入英语，借自古法语 defect，并直接源自拉丁语 defectus（动词 deficere 的过去分词名词化）。完整溯源链条为：<br>*原始印欧语 *dhe-（放置，做）→ 拉丁语 deficere（de- 离开 + facere 做，字面义为“做不到、脱离、失败”）→ 过去分词 defectus（失败，背离，缺乏）→ 古法语 defect / 现代英语 defect*<br>核心本义为「未能达到完整或脱离原有阵营」，故兼具“缺损”与“背离”两条语义线。<br>（牛津词源核验：Late Middle English (as a noun, influenced by Old French defect &#x27;deficiency&#x27;): from Latin defectus, past participle of deficere &#x27;desert or fail&#x27;, from de- (expressing reversal) + facere &#x27;do&#x27;. effect from Late Middle English: Effect ‘result, consequence’ from Latin effectus, from efficere ‘accomplish, work out’, formed from ex - ‘out, thoroughly’ and facere ‘do’. Its negative is defect (Late Middle English), while deficit (late 18th century) is from Latin deficit ‘it is lacking’, from the verb deficere. The Latin word was used formerly in inventories to record what was missing. Feckless (late 16th century) ‘lacking in efficiency or vitality’ is based on Scots and northern English dialect feck, a shortening of effeck, a variant of effect.）<br>二、词义演变脉络<br>1. 原始本义（缺失维度）：15世纪初作名词，指完美或完整状态中“缺少某部分”，即“缺点，缺陷，瑕疵”。<br>2. 立场背离维度（16世纪末）：16世纪90年代直接从拉丁语“脱离、背叛”义引申出不及物动词用法，指脱离原先效忠的团体或国家，即“背叛，变节，倒戈”。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>defected</b><i class=g2>｜过去分词 </i><b>defected</b><i class=g2>｜现在分词 </i><b>defecting</b><i class=g2>｜三单 </i><b>defects【名词】复数 defects</b>"]],[423,"confess","英 /kənˈfes/\n美 /kənˈfes/","con·fess","vi. vt. 供认，坦白；承认；忏悔","com- (加强语气，完全) + fateri (承认，招认 ) → 画面“完全彻底地将事情说出来、招认”→ 顺势引申为“供认，坦白；承认；忏悔”。<br><i class=b2>【记忆法】com- + fateri（完全彻底地将事情说出来、招认）→ 供认，坦白；承认；忏悔</i>",0,3388,[2,3,4,5,6,7,8,9,11,12,13,14,15,16,18,19,24,26,27,28,29],[["confess to sth","承认 (尴尬或羞愧的事)","I must confess to knowing nothing about golf.\n我承认他们的解释使我感到困惑。","用法"]],["<b class=b1>【vi. vt. 供认，坦白，承认】admit</b><i class=g1>(承认)；</i><b>acknowledge</b><i class=g1>(公开认可)；</i><b>concede</b><i class=g1>(勉强承认)；</i><b>disclose</b><i class=g1>(揭露)；</i><b>ownup(口语/招认)｜反：deny；conceal<br>【vi. 忏悔】repent(悔改)；atone(赎罪)<br>【辨析】confess常指坦白罪行、过错或令自己羞愧的隐私；admit更通用，指在压力或事实面前不情愿地承认；acknowledge偏正式，强调公开正视事实或功劳。</b>","一、vi. vt. 供认，坦白，承认<br>【动宾】have to confess 不得不承认；must confess 必须承认；confess a crime 供认罪行；confess a murder 供认谋杀；confess a mistake 承认错误；confess a feeling 承认某种感受<br>【副词】freely confess 坦率地承认；openly confess 公开地承认；frankly confess 坦白地承认；honestly confess 诚实地承认；willingly confess 自愿供认；allegedly confess 据称供认；ruefully confess 懊悔地承认；sheepishly confess 羞怯地承认<br>【介词】confess to the police 向警方招供；confess to sb 向某人坦白<br>【短语】I have to confess 我不得不承认；I must confess 我必须承认；confess to doing sth 承认做了某事；confess that 承认…<br>【短语动词】<b>confess to sth</b> 承认（尴尬或羞愧的事）/供认某事<br><br>二、vi. vt. 忏悔；听取忏悔<br>【动宾】confess one&#x27;s sins 忏悔自己的罪过；confess sb 听取某人的忏悔<br>【介词】confess to a priest 向神父忏悔","【核心词族】<b>confess</b> v. 供认，坦白，忏悔；<b>confession</b> n. 坦白，招供，忏悔；confessed adj. 公开承认的<br>【宗教衍生】confessor n. 听忏悔的神父；<b>confessional</b> adj. 忏悔的 / n. 忏悔室","<b class=b1>【词根】fess / fa </b>= 说，宣称<i class=g1>（拉丁 confiteri 承认，过去分词 confessus ← con- 全部 + fateri 承认/说 ← PIE bha- 说）<br></i><b class=b1>【同根词】profession</b> n. 职业/宣称<i class=g1>(pro公开+fess公开宣称信仰→专业)；</i><b>professional</b> adj. 专业的<i class=g2>；</i><b>professor</b> n. 教授<i class=g1>(公开宣讲学者)；</i><b>fable</b> n. 寓言<i class=g1>(拉丁 fabula 故事)；</i><b>fame</b> n. 名声<i class=g1>(众人所说)；</i><b>fate</b> n. 命运<i class=g1>(神所说之言)</i>","一、词源传递路径<br>14 世纪末经古法语 confesser 自拉丁语 confessus（彻底承认）借入英语。<br>二、词义演变脉络<br>1. 中世纪最初具有浓厚的基督教宗教色彩，既指信徒在神父面前跪下“忏悔罪过（auricular confession）”，也指殉道者公开“宣认信仰”。<br>2. 随后世俗化为司法警察审讯中的“招供认罪（sign a confession）”，以及现代日常社交中轻松吐露尴尬小秘密或表白的“坦白（I must confess...）”。","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>confessed</b><i class=g2>｜过去分词 </i><b>confessed</b><i class=g2>｜现在分词 </i><b>confessing</b><i class=g2>｜三单 </i><b>confesses</b>"]],[4460,"compress","英 /kəmˈpres/\n美 /kəmˈpres/","com·press","vt. vi. (使)压紧，压缩<br>vt. 精简(文章等)<br>n. (用以退烧、止痛的)敷布，压布","com- (共同，一起) + premere (压，挤) → 画面“挤压在一起”→ 顺势引申为“压紧，压缩；精简；敷布，压布”。<br><i class=b2>【记忆法】com- + premere（挤压在一起）→ 压紧，压缩；精简；敷布，压布</i>",0,8250,[2,3,5,6,8,9,10,11,12,13,14,17,18,23,26,29],[],["<b class=b1>【vt. vi. (使)压紧/压缩】press</b><i class=g1>(压)；</i><b>squash</b><i class=g1>(压扁)；</i><b>squeeze</b><i class=g1>(挤压)；</i><b>crush</b><i class=g1>(压碎)；</i><b>cram</b><i class=g1>(塞满)；</i><b>pack</b><i class=g1>(压实)｜反：expand(膨胀)；decompress(解压)<br>【vt. 精简(文章/信息)】condense(浓缩)；abridge(删节)；shorten(缩短)；summarize(概括)；abbreviate(缩写)<br>【n. 敷布/压布(医)】bandage(绷带)；poultice(药敷布)；pad(药垫)<br>【辨析】compress 强调施加外力使气体、液体、文件数据或篇幅体积变小、更紧凑；condense 侧重文字提炼浓缩或水汽液化；squeeze 偏日常，指用手或外力挤压。</i>","一、v. （使）压紧，压缩；精简（文章等）<br>【动宾】compress air / gas / data / files 压缩空气/气体/数据/文件；compress a paragraph / book / schedule 精简段落/压缩篇幅/压缩日程<br>【介词】compress sth into sth 把某物压缩成/塞进……（如把整段精简成两句话，把衣服塞进小包）<br><br>二、n. （用以退烧、止痛的）敷布，压布<br>【动宾】apply a compress to 对……敷上敷布<br>【修饰】cold / hot / dry / wet compress 冷敷布/热敷布/干敷布/湿敷布","【压缩系】<b>compress</b> v. 压缩，精简；<b>compressed</b> adj. 压缩的；<b>compressor</b> n. 压缩机；<b>compressible</b> adj. 可压缩的 / compressibility n. 可压缩性；<b>compression</b> n. 压缩<br>【减压/不可压系】<b>decompress</b> v. 减压，解压缩 / <b>decompression</b> n. 减压；incompressible adj. 不可压缩的","<b class=b1>【词根】press </b>= 压，按<i class=g1>（拉丁 premere / pressus 压；com- 一起 + press 压紧→压缩）<br></i><b class=b1>【方向按压】press</b> v./n. 压/新闻界<i class=g2>；</i><b>pressure</b> n. 压力<i class=g2>；</i><b>express</b> v. 表达/快车<i class=g1>(ex出+press挤出)；</i><b>impress</b> v. 使印象深刻<i class=g1>(im内+press印入)；</i><b>depress</b> v. 使沮丧/压低<i class=g1>(de下+press)；</i><b>oppress</b> v. 压迫<i class=g1>(op对+press)；</i><b>suppress</b> v. 镇压/抑制<i class=g1>(sup下+press)；</i><b>repress</b> v. 压抑<i class=g1>(re回+press)<br></i><b class=b1>【引申同源】print</b> v./n. 印刷<i class=g1>(古法语 empreindre ← 拉丁 imprimere 压印)；</i><b>reprimand</b> v. 训斥<i class=g1>(re回+prim压制)</i>","一、词源传递路径<br>该词于 14 世纪晚期作为动词进入英语，借自古法语 compresser（压缩、施压），源自晚期拉丁语 compressus（拉丁语动词 comprimere 的过去分词），由前缀 com-（一起）与动词 premere（按、压）构成，词根可追溯至原始印欧语根 *per-（击打、压）。16 世纪 90 年代出现医学名词用法。完整溯源链条为：<br>*原始印欧语 *per-（压、打）→ 拉丁语 premere（压）→ 拉丁语 comprimere（压到一起）→ 古法语 compresser → 现代英语 compress*<br>核心本义为「将物体向一起挤压」。<br>（牛津词源核验：Late Middle English: from Old French compresser or late Latin compressare, frequentative of Latin comprimere, from com- &#x27;together&#x27; + premere &#x27;to press&#x27;; or directly from compress- &#x27;pressed together&#x27;, from the verb comprimere.）<br>二、词义演变脉络<br>1. (使)压紧，压缩：14 世纪末最初指物理上施加外力使气体、固体或物体体积变小，即「(使)压紧，压缩」（现代亦用于计算机文件压缩）。<br>2. 精简(文章等)：由压缩体积比喻为删繁就简，将文章、演讲或时间浓缩在更小的篇幅或范围内，即「精简(文章等)」。<br>3. 敷布，压布：1590 年代在外科医学中特指折迭压紧后紧贴在伤口或患处以退烧、止痛或止血的布块，即「(用以退烧、止痛的)敷布，压布」。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>compressed</b><i class=g2>｜过去分词 </i><b>compressed</b><i class=g2>｜现在分词 </i><b>compressing</b><i class=g2>｜三单 </i><b>compresses【名词】复数 compresses</b>"]],[12297,"profess","英 /prəˈfes/\n美 /prəˈfes/","pro·fess","vt.声称，伪称：公开表明；信仰","pro- (向前、公开) + fateri / fess- (承认、 说) → 画面“站到前面公开说出、大声承认”→ 顺势引申为“声称，伪称：公开表明；信仰”。<br><i class=b2>【记忆法】pro- + fateri / fess-（站到前面公开说出、大声承认）→ 声称，伪称：公开表明；信仰</i>",0,8976,[7,9,12,15,18],[],["<b class=b1>【vt. 声称/伪称】claim</b><i class=g1>(声称)；</i><b>allege</b><i class=g1>(断言)；</i><b>pretend</b><i class=g1>(假装)；</i><b>purport</b><i class=g1>(声称/常含怀疑)；</i><b>assert</b><i class=g1>(断言)｜反：deny(否认)；disavow(不承认)<br>【vt. 公开表明/信仰】declare(宣称)；proclaim(宣告)；avow(公开承认/正式)；affirm(断言)；confess(信奉/坦承)｜反：renounce(放弃信仰)<br>【辨析】profess 一方面常带怀疑色彩，指口头声称拥有某品质或不知情（如 profess ignorance）；另一方面在正式语境中指公开宣称信奉某种宗教或信念。</i>","一、vt. 声称，自称，伪称；公开表明<br>【动宾】profess ignorance / innocence 假称不知情/自称无辜；profess love / confidence / loyalty 公开表达爱意/信心/忠心；profess support for 声称支持<br>【短语】profess to do sth 声称做某事；profess to be an expert 自称是专家；profess to know nothing about sth 声称对某事一无所知；profess oneself amazed / unsatisfied 公开表示自己感到惊讶/不满<br><br>二、vt. 信奉，信仰（某宗教）；以…为业<br>【动宾】profess Christianity 信奉基督教；profess medicine 行医","【声称/信仰】<b>profess</b> v. 声称；公开表明；professed adj. 公开宣称的<br>【职业/教授】<b>professor</b> n. 教授；<b>profession</b> n. 职业 / <b>professional</b> adj. 专业的 / n. 专业人士","<b class=b1>【词根】fess / fa </b>= 说，宣称<i class=g1>（拉丁 fateri 承认，过去分词 fassus；pro- 公开 + fateri → profiteri 公开声明 ← PIE bha- 说）<br></i><b class=b1>【宣称/坦白】confess</b> v. 坦白/忏悔<i class=g1>(con全部+fess说出)；</i><b>confession</b> n. 供认<i class=g2>；professed</i> adj. 公开宣称的<br><b class=b1>【说/命运同源】fable</b> n. 寓言<i class=g1>(fa说)；</i><b>fame</b> n. 名声<i class=g1>(众人所说)；</i><b>fate</b> n. 命运<i class=g1>(神所宣判)；</i><b>infant</b> n. 婴儿<i class=g1>(in不+fant不会说)；</i><b>preface</b> n. 前言<i class=g1>(pre前+face说)</i>","一、词源传递路径<br>源自原始印欧语词根 bha-（说话）→ 拉丁语前缀 pro-+ fateri→ 拉丁语动词 profiteri→ 古法语 professer → 14世纪进入英语作 profess。<br>（牛津词源核验：Middle English (as be professed &#x27;be received into a religious order&#x27;): from Latin profess- &#x27;declared publicly&#x27;, from the verb profiteri, from pro- &#x27;before&#x27; + fateri &#x27;confess&#x27;.）<br>二、词义演变脉络<br>1. 在中世纪修道院中，本义指见习修士或修女在试用期满后，当众发下神圣誓言“正式宣誓终身侍奉上帝、加入修会”。<br>2. 在现代英语中，既可庄重地表示“公开表明信仰或真挚情感”，也常用于略带怀疑的语境，指某人“口头上自己声称、标榜（但实际上未必如此）”。<br>来源：ODE Living Online","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>professed</b><i class=g2>｜过去分词 </i><b>professed</b><i class=g2>｜现在分词 </i><b>professing</b><i class=g2>｜三单 </i><b>professes</b>"]],[1729,"congress","英 /ˈkɒŋɡres/\n美 /ˈkɑːŋɡrəs/","con·gress","n. 代表大会；国会","con- (共同、一起) + gress (行走、迈步，源自 gredi) → 画面“走到一起，共同汇聚”→ 顺势引申为“代表大会；国会”。<br><i class=b2>【记忆法】con- + gress（走到一起，共同汇聚）→ 代表大会；国会</i>",0,570,[1,2,3,4,5,6,7,8,9,10,12,13,14,18,21,24,26,27,28,29],[],["<b class=b1>【n. 代表大会】conference</b><i class=g1>(大型会议)；</i><b>convention</b><i class=g1>(全国/行业大会)；</i><b>assembly</b><i class=g1>(集会)；</i><b>summit</b><i class=g1>(峰会)；</i><b>forum</b><i class=g1>(论坛)；</i><b>symposium</b><i class=g1>(学术研讨会)<br></i><b class=b1>【n. 国会】parliament</b><i class=g1>(议会)；</i><b>legislature</b><i class=g1>(立法机构)；</i><b>senate</b><i class=g1>(参议院)；</i><b>diet</b><i class=g1>(日本等国会)<br></i><b class=o1>【辨析】</b><i class=g3>Congress首字母大写时特指美国国会（由参众两院组成）或若干国家的立法机构，而英国等议会制国家多用Parliament；小写congress指正式的大型代表大会。</i>","一、n. 代表大会，正式会议<br>【动宾】attend / go to a congress 出席代表大会；address a congress 在大会上发言；convene / hold / organize / schedule a congress 召开/举行/组织/安排代表大会<br>【修饰】international / national / world congress 国际/全国/世界代表大会；annual / biennial / party / all-party congress 年会/两年一度的大会/党代会/各党代表大会<br>【主谓】a congress takes place / agrees to sth / approves sth / adopts sth / calls for sth / elects sb 大会召开/同意/批准/通过/呼吁/推选<br>【名名】congress delegate / leader / debate 大会代表/领导/辩论<br>【介词】at a congress 在大会上；in congress 在大会期间；a congress on sth 以某事为主题的大会<br><br>二、n. （美国）国会<br>【主谓】Congress approves / passes sth / votes 国会批准/通过法案/投票<br>【介词】in Congress 在国会中<br>【短语】a member of Congress 国会议员；a session of Congress 国会会期；an act of Congress 国会法案，（美口）极其费劲才能办成的事","【词族】<b>congress</b> n. 代表大会，国会；<b>congressional</b> adj. 国会的，代表大会的；<b>congressman</b> n. 国会议员；<b>congresswoman</b> n. 女国会议员","<b class=b1>【词根】</b>con-<i class=g1>(共同)</i> + gress / grad = 走，步<i class=g1>（拉丁 congredi 走到一起/会合 ← gradi 迈步 ← PIE ghredh- 走）<br></i><b class=b1>【行进/聚散】progress</b> n./v. 进步<i class=g1>(pro前+gress走)；</i><b>progressive</b> adj. 进步的<i class=g2>；</i><b>aggressive</b> adj. 侵略性的<i class=g1>(ag向+gress走)；</i><b>digress</b> v. 离题<i class=g1>(di分+gress)；</i><b>regress</b> v. 倒退<i class=g1>(re回+gress)；</i><b>ingredient</b> n. 成分<i class=g1>(in入+gred走)<br></i><b class=b1>【等级/台阶】grade</b> n. 等级<i class=g2>；</i><b>gradual</b> adj. 逐渐的<i class=g2>；</i><b>graduate</b> v./n. 毕业/毕业生<i class=g2>；</i><b>degree</b> n. 度/学位<i class=g2>；</i><b>degrade</b> v. 降级","一、词源传递路径<br>16世纪初借自拉丁语 congressus（会面、走到一起集会、交锋），来自动词 congredi（共同走拢相会），由 com-（一起）+ gradi（迈步走）构成。<br>（牛津词源核验：Late Middle English (denoting an encounter during battle): from Latin congressus, from congredi &#x27;meet&#x27;, from con- &#x27;together&#x27; + gradi &#x27;walk&#x27;. A congress once meant an encounter during battle: it is from Latin congressus, from congredi ‘meet’, literally ‘walk together’. Use for any ‘coming together’ is reflected in obsolete or archaic uses such as social congress, sexual congress.）<br>二、词义演变脉络<br>1. 字面意为“各地代表迈步走到同一个地方相聚商讨（至今国际学术大会仍称 International Congress）”。<br>2. 1774年北美十三州代表召开“大陆会议（Continental Congress）”，美国建国后遂将由参议院（Senate）和众议院（House of Representatives）组成的最高联邦立法机构定名为 Congress（美国国会）。<br>来源：ODE Living Online","<b class=b1>【名词】</b><i class=g1>复数 </i><b>congresses</b>"]],[2,"class","英 /klɑːs/\n美 /klæs/","class","n. 班；课；阶级；种类；优雅<br>vt. 把…看作(或分类)","源自拉丁语 classis（古罗马按财产划分的公民兵役等级）→ 聚集分等人群即“班级/阶级/分类”，高等级引申为“优雅”。<br><i class=b2>【记忆法】拉丁 classis（分等人群）→ 班级/阶级/分类 → 高等即优雅</i>",0,"",[27],[["have a class","上课","I have a history class at 9 o'clock.\n我 9 点钟有历史课。","搭配"],["class… as…","把…归为…，把…看作…","As an architect, she is in a class by herself . [=she has exceptional talent as an architect]\n作为建筑师，她是同行中的佼佼者。","用法"],["in class","在课堂上；上课时","We were in the same class at school.\n我们在上学时同过班。","搭配"],["after class","下课后；课后","Let's meet after class .\n咱们课后见。","搭配"],["class teacher","班主任","One of the other teachers was ill so I taught her class.\n有个老师病了﹐我代她的课。","搭配"],["take a class","上课/去上课","I'm taking some art classes at the moment.\n我目前在上一些艺术课。","短语动词"]],["<b class=b1>【n. 班级/课程】course</b><i class=g1>(整门课程)；</i><b>lesson</b><i class=g1>(单节课/英式)；</i><b>programme</b><i class=g1>(教学计划)；</i><b>curriculum</b><i class=g1>(全部课程)；</i><b>session</b><i class=g1>(单次课时)<br></i><b class=b1>【n. 社会阶级/阶层】rank</b><i class=g1>(等级地位)；</i><b>level</b><i class=g1>(层级)；</i><b>echelon</b><i class=g1>(高阶层)；</i><b>caste</b><i class=g1>(世袭种姓/僵化阶层)；</i><b>stratum</b><i class=g1>(社会阶层/正式)<br></i><b class=b1>【n. 种类/类别】category</b><i class=g1>(正式类别)；</i><b>type</b><i class=g1>(类型)；</i><b>sort</b><i class=g1>(日常种类)；</i><b>group</b><i class=g1>(群体)；</i><b>grade</b><i class=g1>(等级品级)；</i><b>variety</b><i class=g1>(变种/品种)；</i><b>genre</b><i class=g1>(文艺体裁)<br></i><b class=b1>【n. 优雅/风度】style</b><i class=g1>(风格品位)；</i><b>elegance</b><i class=g1>(高雅气质)；</i><b>chic</b><i class=g1>(时髦雅致)；</i><b>sophistication</b><i class=g1>(精致老练)；</i><b>taste</b><i class=g1>(审美格调)｜反：vulgarity(粗俗)<br>【vt. 归类/评定】classify(系统分类)；categorize(归入类别)；grade(分级评定)；rank(排定等级)；group(分组归类)<br>【辨析】作“课”时，class既指班级也指一堂课，course指完整系列课程，lesson偏重单节讲授内容；作“种类”时，category偏正式分类，type强调典型特征，sort最口语。</i>","一、n. 班；课；课堂<br>【动宾】<b>have a class</b> 上课；attend / go to / <b>take a class</b> 上课/去上课；sit in on a class 旁听课程；cut / miss a class 旷课/缺课；conduct / give / hold / teach a class 授课/开课/讲课；meet one&#x27;s class 给班里上课；schedule / reschedule a class 排课/重新排课；call off / cancel / dismiss a class 取消课程/下课<br>【修饰】big / large class 大班；small class 小班/小课；advanced / beginners&#x27; / elementary / intermediate class 高级班/初级班/基础班/中级班；biology / history / dance / night class 生物课/历史课/舞蹈课/夜校课；freshman / sophomore / junior / senior class 大学一年级/二年级/三年级/四年级；reception class 学前班；the class of 1965/2001 1965届/2001届毕业生<br>【名名】class member 班级成员；<b>class teacher</b> 班主任；class size 班级规模<br>【介词】in (a/the) class 在课堂上；class in …课<br>【短语】the back/front of the class 教室后排/前排；be/come top of the class 在班里名列前茅<br><br>二、n. 阶级；社会阶层<br>【修饰】lower / lower-middle / middle / upper / working class 下层/中下层/中产/上层/工人阶级；chattering classes 清谈阶层；educated / landed / landowning / leisure / privileged / ruling / social / underprivileged class 受过教育的阶层/地主阶级/有闲阶级/特权阶级/统治阶级/社会阶层/弱势阶层；dominant class 强势阶级<br>【名名】class structure / system 阶级结构/阶级体系；class consciousness 阶级意识；class interests 阶级利益；class conflict / differences / divisions / struggle 阶级冲突/差异/分歧/斗争；class action 集体诉讼<br><br>三、n. 种类；类别；等级，舱位<br>【动宾】form a class 形成一类<br>【修饰】large / small class 大类/小类；distinct class 截然不同的类别；rare class 稀有种类；better / nicer class of sth 更高级/更好的某类事物；first / second / third / business / cabin / economy / tourist class 头等舱/二等舱/三等舱/商务舱/客舱/经济舱/普通舱<br>【介词】class of …的类别；a new class of drug 新一类药物<br>【短语】travel first-class 乘头等舱旅行；out of one&#x27;s class 超出某人的水平（或阶层）<br>【习语】be in a class of one&#x27;s/its own 独一无二，出类拔萃；in a different class 截然不同，更胜一筹<br><br>四、n. 优雅；高品位；出众的风度<br>【动宾】have / show class 有品位/展现风度<br>【修饰】great / real class 极高的水准/真正的品位<br>【名名】class act 杰出人物，精彩表现；class player / actress 顶尖选手/出色女演员<br>【短语】a touch of class 一丝雅致，格调<br><br>五、vt. 把…归类；把…看作<br>【短语动词】<b>class… as…</b> 把…归为…，把…看作…；class sth in/into groups 把…分成若干组<b><br><br>【初高中核心词组】<br>in class</b> 阶级﹐社会等级；<b>after class</b> 〔风格﹑技巧等的〕优雅﹐出众﹐高超","【核心/品级】<b>class</b> n. 班级；阶级；种类 v. 归类；<b>classy</b> adj. 高级的；<b>classic</b> adj. 经典的 n. 经典作；<b>classical</b> adj. 古典的；<b>classist</b> adj. 阶级歧视的；<b>classicism</b> n. 古典主义；classless adj. 无阶级的<br>【分类系】<b>classify</b> v. 分类，归类；<b>classification</b> n. 分类；classifiable adj. 可分类的；unclassified adj. 未分类的<br>【合成词】<b>first-class</b> adj. 一流的；<b>second-class</b> adj. 二等的；<b>middle-class</b> adj. 中产阶级的；<b>world-class</b> adj. 世界级的；<b>underclass</b> n. 社会底层；<b>classmate</b> n. 同班同学；<b>classroom</b> n. 教室；working-class adj. 工人阶级的","<b class=b1>【词根】class / cal / clam / clar </b>= 召集，呼喊<i class=g1>（拉丁 classis 公民等级 ← PIE kele- 呼喊）<br></i><b class=b1>【呼喊/宣称】claim</b> v. 声称<i class=g1>(呼喊主张)；</i><b>clamor</b> n./v. 喧闹/疾呼<i class=g1>(clam喊+or)；</i><b>declare</b> v. 宣布<i class=g1>(de完全+clar喊清)；</i><b>exclaim</b> v. 惊呼<i class=g1>(ex出+clam喊)；</i><b>proclaim</b> v. 宣告<i class=g1>(pro前+clam喊)；</i><b>reclaim</b> v. 索回<i class=g1>(re回+claim喊)<br></i><b class=b1>【召集/清晰】clear</b> adj. 清晰的<i class=g1>(声音响亮清澈)；</i><b>clarify</b> v. 澄清<i class=g1>(clar清+ify使)；</i><b>council</b> n. 委员会<i class=g1>(con共+cal召集)；</i><b>calendar</b> n. 日历<i class=g1>(朔日呼喊宣召)；</i><b>reconcile</b> v. 和解<i class=g1>(re再+con共+cal召回)；clarion</i> n. 号角<i class=g1>(响亮号声)<br></i><b class=r1>【易混排雷】</b><i class=g3>glass（玻璃，古英语）与 grass（草，古英语）仅首字母不同，与“召集/呼喊”无关</i>","一、词源传递路径<br>源自拉丁语 classis（相传古罗马国王塞尔维乌斯按财产将罗马公民划分为六个等级以便征税与征兵，本义为“被号角召集起来的武装群体”）；经法语 classe 于 16 世纪末（约 1580–1600 年）借入英语。<br>二、词义演变脉络<br>1. 16 世纪末最初进入教育领域，指学校里“按年龄或学业水平划分在一起听课的一批学生（班级/年级）”。<br>2. 17 世纪中叶扩展至自然科学与逻辑学，泛指“具有共同特征的动植物或事物分类（纲/类）”。<br>3. 18 世纪工业革命后回归古罗马本义，定型为社会学核心概念“社会经济阶层（social class）”；19 世纪后期又由“高等级”引申出口语褒义“高雅气派、一流水准”。","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>classed</b><i class=g2>｜过去分词 </i><b>classed</b><i class=g2>｜现在分词 </i><b>classing</b><i class=g2>｜三单 </i><b>classes【名词】复数 classes</b>"]],[3,"late","英 /leɪt/\n美 /leɪt/","late","adj.迟到的；接近末期的；已故的<br>adv.迟，晚；接近末期，在晚年","源自古英语 læt（行动迟缓、松懈）→ 时间拖后即“迟到/晚”，人生或时期走到后段即“末期/已故”。<br><i class=b2>【记忆法】古英语 læt（迟缓）→ 过点即“迟到”，到末段即“晚期/已故”</i>",0,"",[27],[["be late for sth","做某事迟到了","She's late for work every day.\n她每天上班都迟到。","用法"],["of late","最近，近来","It happened in late spring.\n它发生在晚春。","习语"],["be late for","晚的，迟的；迟到的","She's late for work every day.\n她每天上班都迟到。","短语动词"],["stay up late","熬夜，深夜不睡","Can I stay up late tonight?\n我今晚可以晚点儿睡吗？","短语动词"],["late for","晚的，迟的；迟到的","We apologize for the late departure of flight AZ709.\n我们为AZ709航班延误起飞表示歉意。","短语动词"],["in one's late years","在某人晚年","","搭配"]],["<b class=b1>【adj. 迟到的/逾期的】overdue</b><i class=g1>(逾期未到)；</i><b>delayed</b><i class=g1>(被耽搁的)；</i><b>tardy</b><i class=g1>(拖拉迟到/正式)；</i><b>belated</b><i class=g1>(姗姗来迟的)；</i><b>behind</b><i class=g1>(落后的)；</i><b>slow</b><i class=g1>(慢于预定)｜反：early(早到的)；punctual(准时的)<br>【adj. 接近末期的】closing(临近尾声的)；final(最后的)；ending(收尾的)｜反：early(早期的)；initial(起初的)<br>【adj. 已故的】deceased(已故/正式委婉)；dead(死亡的/直白)；departed(离世的/委婉)；lost(逝去的)｜反：living(在世的)；alive(活着的)<br>【adv. 迟/晚/在晚年】behindhand(落后/正式)；belatedly(迟来地)；tardily(拖拉地)；behindschedule(晚于计划)｜反：early(早地)；punctually(准时地)<br>【辨析】表“迟到”时，late最通用；overdue强调超过约定或截止期限；belated常用于迟来的祝福或道歉；tardy较正式或美式，常带拖拉、未按时履责的意味。</i>","一、adj. 迟到的；晚的<br>【系动】be / feel / seem late 迟到/感觉晚/显得晚；make sb late 使某人迟到<br>【副词】extremely / really / very late 非常晚；a bit / fairly / a little / quite late 有点晚/相当晚<br>【修饰】late arrival 迟到<br>【介词】<b>be late for sth</b> 做某事迟到了；be late in (doing) sth 做某事晚了；be late with sth 拖延/迟交某物<br>【短语】an hour / ten minutes / two hours late 迟到一小时/十分钟/两小时；leave it a bit/rather/very late 把事情拖得有点晚/相当晚/很晚；fashionably late 刻意迟到以显派头<br>【习语】be too late 为时已晚；better late than never 迟做总比不做好；it is never too late to learn 活到老学到老；it is never too late to mend 亡羊补牢，犹为未晚；too little, too late 为时过晚且杯水车薪；a day late and a dollar short 错失良机且力不从心；late in the day 为时已晚，在最后阶段<br><br>二、adj. 接近末期的；晚期的；后期的<br>【修饰】late afternoon / evening / night 傍晚/深夜；late spring / summer / autumn / winter 暮春/夏末/深秋/隆冬；late 20th century 20世纪末；late model 新款，最新型号；late bloomer 大器晚成者；have a late night 熬夜，晚睡；keep late hours 晚睡晚起<br>【短语】in one&#x27;s late thirties 三十八九岁时；late in life 在晚年<br><br>三、adj. 已故的；新近卸任的<br>【修饰】late husband / wife / father 已故丈夫/妻子/父亲<br>【习语】late of… 此前曾在某地居住（或工作）<br><br>四、adv. 迟，晚；接近末期，在晚年<br>【动宾】arrive / come in / run late 迟到/晚点；work late 加班到很晚；sit / <b>stay up late</b> 熬夜，深夜不睡<br>【短语】late at night 在深夜；late in the afternoon 在傍晚；late last year 去年年底；late next week 下周晚些时候；late in life 在晚年<br>【习语】<b>of late</b> 最近，近来；<b>of late</b> years 近年来<b><br><br>【初高中核心词组】<br>in one&#x27;s late years</b>","【时间/迟晚】<b>late</b> adj. 迟到的；已故的 adv. 晚；<b>later</b> adv. 后来 adj. 较晚的；<b>latter</b> adj. 后者的；<b>lately</b> adv. 最近；<b>latest</b> adj. 最新的 n. 最新消息；lateness n. 迟到，晚<br>【合成/派生】<b>late-night</b> adj. 深夜的；<b>belated</b> adj. 迟来的 / <b>belatedly</b> adv. 迟来地","<b class=b1>【词根】lat / let / lass </b>= 迟缓，松弛，放开<i class=g1>（古英语 læt 迟慢 ← PIE le- 松开/疲倦）<br></i><b class=b1>【同源词】let</b> v. 允许/出租<i class=g1>(放开束缚)；</i><b>lassitude</b> n. 疲倦<i class=g1>(拉丁 lassus 疲乏)；</i><b>alas</b> int. 唉<i class=g1>(古法语 ah+las 疲惫悲叹)<br></i><b class=r1>【易混排雷】</b><i class=g3>delay（推迟，拉丁 dilatus 推开）与 relate（关联，词根 lat 搬运）均非 late 同源；latter（后者）易与 letter（信）混淆</i>","一、词源传递路径<br>源自古英语形容词 læt（行动缓慢的、拖延的、来得晚的），来自原始日耳曼语 *lata-（对比荷兰语 laat、德语 lass 疲倦松懈的）；在中古英语中演变为 late。<br>二、词义演变脉络<br>1. 古英语最初形容人或动作“慢吞吞、不积极”，随后自然转为时间上的“过了预定时间（迟到）”或“处于一天/一生的后半段（晚期）”。<br>2. 14 世纪起发展出“不久前的、最近的（如 of late）”。<br>3. 15 世纪末由“刚过去不久还在世的人”委婉凝固为专门的前置定语“已故的（如 her late husband 她已故的丈夫）”。","<b class=b1>【形容词（去e/直接+r/st）】</b><i class=g1>比较级 </i><b>later</b><i class=g2>｜最高级 </i><b>latest</b>"]],[321,"asset","英 /ˈæset/\n美 /ˈæset/","as·set","n.资产，财产；有价值的人(或物)，优点","古法语 ad satis (足够，达到足够) -&gt; 后演变为拉丁语 ad satia (至满足) -&gt; 英格兰法律法语中产生名词形式 assez (足够，财产) → 画面“有足够的东西来抵消债务”→ 顺势引申为“资产，财产；有价值的人，优点”。<br><i class=b2>【记忆法】古法语 ad satis -&gt; 后演变为拉丁语 ad（有足够的东西来抵消债务）→ 资产，财产；有价值的人，优点</i>",1,1819,[2,3,4,5,6,7,8,9,12,13,14,15,16,17,18,26,28,29],[],["<b class=b1>【n. 资产，财产】property</b><i class=g1>(房产/财产)；</i><b>estate</b><i class=g1>(地产/遗产)；</i><b>wealth</b><i class=g1>(财富)；</i><b>capital</b><i class=g1>(资本)；holdings(持股/资产)；resources(资源)｜反：liability；debt<br>【n. 有价值的人或物，优点】advantage(优势)；benefit(益处)；strength(长处)；blessing(幸事)；forte(专长)；virtue(美德)｜反：liability；drawback<br>【辨析】asset与liability在财务和日常比喻中互为反义，前者指能带来价值的资产或得力干将，后者指负债或累赘。</i>","一、n. 资产，财产<br>【动宾】have / hold / own / possess assets 持有/拥有/占有资产；transfer assets 转让资产；accumulate / acquire / buy assets 积累/获得/购买资产；dispose of / realize / sell assets 处置/变现/出售资产<br>【修饰】combined / total assets 综合资产/总资产；gross assets 毛资产/总资产；net assets 净资产；business / company / corporate assets 企业/公司资产<br>【主谓】assets appreciate / grow 资产增值/增长；assets decline / depreciate / dwindle 资产下降/贬值/萎缩<br>【名名】asset value 资产价值；asset management 资产管理；asset sale 资产出售；asset stripping / asset-stripping 资产拆卖<br>【短语】assets and liabilities 资产与负债；assets by descent 法定继承的遗产<br><br>二、n. 有价值的人(或物)，优点，财富<br>【修饰】big / considerable / great / important / invaluable / valuable asset 巨大的/重要的/无价的/宝贵的财富；best / chief / main / major / principal asset 最大的/主要的优点；cultural asset 文化财富；natural assets 自然资源/天然财富<br>【介词】asset to 对…有价值的人或事物（如 an invaluable asset to our firm 我们公司的宝贵财富；an asset to the community/team/club 社区/团队/俱乐部的宝贵财富）","【词族】<b>asset</b> n. 资产，财产，优点","<b class=b1>【词根】</b>as-<i class=g1>(向)</i> + sat = 足够，满足<i class=g1>（古法语 asez 足够 ← 拉丁 ad satis 足够清偿债务 → 资产）<br></i><b class=b1>【同根词】satisfy</b> v. 使满意<i class=g1>(sat足+isfy)；</i><b>satisfaction</b> n. 满意<i class=g2>；</i><b>satisfactory</b> adj. 令人满意的<i class=g2>；</i><b>saturate</b> v. 使饱和<i class=g1>(sat满+urate)；</i><b>insatiable</b> adj. 贪得无厌的<i class=g1>(in不+sat满)；</i><b>sad</b> adj. 悲伤的<i class=g1>(日耳曼远亲：饱胀/沉重)</i>","一、词源传递路径<br>1530 年代以法律术语 assets（足够抵债的遗产）借入英语；19 世纪中叶因词尾 -s 被视为复数后缀，遂通过逆生构词法（back-formation）产生单数形式 asset。<br>二、词义演变脉络<br>1. 复数 assets 指企业或个人拥有的一切具有经济价值的动产、不动产与金融无形资产。<br>2. 单数 an asset 广泛用于赞美某人的“专业技能、优良品质或对团队不可替代的贡献价值”。","<b class=b1>【名词】</b><i class=g1>复数 </i><b>assets</b>"]],[382,"sketch","英 /sketʃ/\n美 /sketʃ/","sketch","n.素描，草图；简报，概述；小品<br>vt.vi.画素描，画速写<br>vt.概述，简述","源自意大利语 schizzo（意为草图、速写），最终可追溯至古希腊语 schedios（意为即兴的、 临时做出的） → 画面“即兴创作的粗略草稿”→ 顺势引申为“素描，草图；简报，概述；小品”。<br><i class=b2>【记忆法】源自意大利语 schizzo，最终可追溯至古希腊语（即兴创作的粗略草稿）→ 素描，草图；简报，概述；小品</i>",1,4346,[2,3,4,5,6,8,9,10,11,12,13,14,18,19,23,27,29],[["sketch out","概述，简述","to sketch out one's thought\n简单讲了一下某人的想法","用法"],["sketch pad","素描本","","搭配"]],["<b class=b1>【n. 素描，草图】drawing</b><i class=g1>(图画)；</i><b>outline</b><i class=g1>(轮廓图)；</i><b>draft</b><i class=g1>(草稿)；</i><b>design</b><i class=g1>(设计图)；</i><b>cartoon</b><i class=g1>(漫画)<br></i><b class=b1>【n. 简报，概述；小品】summary</b><i class=g1>(摘要)；</i><b>synopsis</b><i class=g1>(梗概)；</i><b>abstract</b><i class=g1>(提要)；</i><b>skit</b><i class=g1>(喜剧短剧)；</i><b>routine</b><i class=g1>(固定节目段子)<br></i><b class=b1>【vt. vi. 画素描，简述】draw</b><i class=g1>(画)；</i><b>draft</b><i class=g1>(起草)；</i><b>outline</b><i class=g1>(勾勒大纲)；</i><b>summarize</b><i class=g1>(概括)<br></i><b class=o1>【辨析】</b><i class=g3>sketch指寥寥数笔快速勾勒的速写或粗略提纲；drawing泛指用笔绘制的较完整图画；skit专指幽默讽刺的短小喜剧小品。</i>","一、n. 素描，草图；略图<br>【动宾】do / draw / make a sketch 画素描/打草图<br>【修饰】lightning / quick sketch 速写；rough sketch 草图；preliminary / preparatory sketch 初步草图；charcoal / ink / pencil / watercolour sketch 炭笔/钢笔/铅笔/水彩速写；composite sketch 拼图画像<br>【名名】sketch book / pad 素描本/写生簿；sketch map 地形草图；sketch plan 平面略图<br>【介词】in a/the sketch 在素描中；sketch by 由…绘制的素描；sketch for 为…画的草图；sketch of …的素描<br><br>二、n. 简报，概述；小品，短剧<br>【动宾】give sb a sketch 向某人简要介绍；write up a sketch 写出概要；do / perform / write a sketch 表演/编写喜剧短剧<br>【修饰】brief / thumbnail sketch 简要概述；biographical / character sketch 人物传略/性格简介；short / comic / satirical sketch 喜剧短剧/滑稽/讽刺小品<br>【介词】sketch of …的概述；sketch about 关于…的喜剧短剧<br><br>三、v. 画素描，画速写；概述，简述<br>【动宾】sketch a view / a dancer / a new design 画风景素描/画舞者速写/画新设计草图；sketch one&#x27;s work 简述工作内容；sketch a portrait 画肖像速写<br>【短语动词】<b>sketch out</b> 概述，简述，画出草图（如 <b>sketch out</b> preliminary designs/the plot 勾勒初步设计/概述情节）；sketch sth in 补充说明细节/（给画作）粗略添几笔<b><br><br>【初高中核心词组】<br>sketch pad</b>","【词族】<b>sketch</b> n. 素描，草图，小品 / v. 画速写；<b>sketchy</b> adj. 粗略的，不完善的 / <b>sketchily</b> adv. 粗略地；sketcher n. 素描者；<b>sketchbook</b> n. 素描本","<b class=b1>【词根】sche / hec / och </b>= 握住，暂停，临时<i class=g1>（意大利语 schizzo ← 希腊 skhedios 临时做成的 ← PIE segh- 握住）<br></i><b class=b1>【构图/体系】scheme</b> n. 方案/阴谋<i class=g1>(希腊 skhema 形态)；</i><b>schematic</b> adj. 概要的 n. 示意图<i class=g2>；</i><b>scholar</b> n. 学者<i class=g1>(希腊 skhole 闲暇/暂停劳作→治学)；</i><b>scholastic</b> adj. 学业的<br><b class=b1>【持守/纪元】epoch</b> n. 时代/纪元<i class=g1>(ep+och停住→时间节点)；</i><b>hectic</b> adj. 忙碌的<i class=g1>(希腊 hektikos 持续的)；</i><b>hector</b> vt. 威吓<i class=g1>(希腊神话“坚守者”赫克托耳)</i>","一、词源传递路径<br>由古希腊语 skhedios（临时即兴之作）经拉丁语 schedius、意大利语文艺复兴绘画术语 schizzo、德语 Skizze 与荷兰语 schets，于 1660 年代借入英语美术界。<br>二、词义演变脉络<br>1. 最初专指画家在正式创作大型油画或壁画前，“用铅笔、炭条或钢笔快速捕捉物体动态与构图的素描初稿”。<br>2. 18–19 世纪扩展至文学与戏剧领域，指“简短生动的散文随笔（如华盛顿·欧文的《见闻札记》*The Sketch Book*）”以及歌舞杂耍剧场里的“简短搞笑喜剧小品”。","<b class=b1>【动词】</b><i class=g1>过去式 </i><b>sketched</b><i class=g2>｜过去分词 </i><b>sketched</b><i class=g2>｜现在分词 </i><b>sketching</b><i class=g2>｜三单 </i><b>sketches【名词】复数 sketches</b>"]]],"_isDemo":true};
@@ -18293,10 +18317,12 @@ body.is-app-dark .ez-zoom-float {
 
   function saveLearned() {
     try { localStorage.setItem(LS_LEARNED, JSON.stringify(learnedMap)); } catch (e) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
   }
 
   function saveEncounter() {
     try { localStorage.setItem(LS_ENCOUNTER, JSON.stringify(encounterMap)); } catch (e) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
   }
 
   function getEncounter(rn) {
@@ -18365,6 +18391,7 @@ body.is-app-dark .ez-zoom-float {
 
   function saveYellow() {
     try { localStorage.setItem(LS_YELLOW, JSON.stringify(yellowMap)); } catch (e) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
     try { var _lfY = el("listenFrame"); if (_lfY && _lfY.contentWindow) _lfY.contentWindow.postMessage({ type: "ld_yellow_sync" }, "*"); } catch (_) {}
   }
 
@@ -26021,7 +26048,17 @@ body.is-app-dark .ez-zoom-float {
   });
 
   el("exportProgressBtn").addEventListener("click", function () {
-    var payload = { version: 2, yellow: yellowMap, learned: learnedMap, encounter: encounterMap, presets: filterPresets };
+    var impTags = (typeof _loadImportedWordlistsMap === "function") ? _loadImportedWordlistsMap() : {};
+    var payload = {
+      version: 3,
+      yellow: yellowMap,
+      learned: learnedMap,
+      encounter: encounterMap,
+      presets: filterPresets,
+      customWords: Array.isArray(customWordsList) ? customWordsList : [],
+      importedWordlists: impTags,
+      corpusLinks: (typeof corpusLinksMap === "object" && corpusLinksMap) ? corpusLinksMap : {}
+    };
     var blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -26029,7 +26066,8 @@ body.is-app-dark .ez-zoom-float {
     a.download = "英语词汇学习进度.json";
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    showToast("已导出标黄与已学进度");
+    var cwCnt = payload.customWords.length;
+    showToast(cwCnt ? ("已导出进度与 " + cwCnt + " 个自建/扩展词") : "已导出标黄与已学进度");
   });
   el("importProgressBtn").addEventListener("click", function () { el("importFileInput").click(); });
   el("importFileInput").addEventListener("change", function (e) {
@@ -26040,11 +26078,44 @@ body.is-app-dark .ez-zoom-float {
     reader.onload = function () {
       try {
         var obj = JSON.parse(reader.result) || {};
-        if (obj.version === 2) {
+        var addedCustom = 0;
+        if (obj.version === 2 || obj.version === 3) {
           yellowMap = obj.yellow || {};
           learnedMap = obj.learned || {};
           encounterMap = obj.encounter || {};
           if (Array.isArray(obj.presets)) { filterPresets = obj.presets; saveFilterPresets(); renderFilterPresets(); }
+          if (obj.importedWordlists && typeof obj.importedWordlists === "object" && !Array.isArray(obj.importedWordlists)) {
+            if (typeof _saveImportedWordlistsMap === "function") _saveImportedWordlistsMap(obj.importedWordlists);
+            if (typeof _applyImportedWordlistsToDb === "function" && db) _applyImportedWordlistsToDb(db);
+          }
+          if (obj.corpusLinks && typeof obj.corpusLinks === "object") {
+            corpusLinksMap = Object.assign({}, corpusLinksMap || {}, obj.corpusLinks);
+            if (typeof saveCorpusLinks === "function") saveCorpusLinks();
+          }
+          if (Array.isArray(obj.customWords) && obj.customWords.length) {
+            var existMap = {};
+            for (var ci = 0; ci < customWordsList.length; ci++) {
+              if (customWordsList[ci] && customWordsList[ci][1]) existMap[String(customWordsList[ci][1]).toLowerCase()] = true;
+            }
+            var dbExistMap = {};
+            if (db && Array.isArray(db.words)) {
+              for (var di = 0; di < db.words.length; di++) {
+                if (db.words[di] && db.words[di][1]) dbExistMap[String(db.words[di][1]).toLowerCase()] = true;
+              }
+            }
+            for (var ni = 0; ni < obj.customWords.length; ni++) {
+              var cwRec = obj.customWords[ni];
+              var lw = cwRec && cwRec[1] ? String(cwRec[1]).trim().toLowerCase() : "";
+              if (!lw) continue;
+              if (!existMap[lw]) { customWordsList.push(cwRec); existMap[lw] = true; addedCustom++; }
+              if (db && Array.isArray(db.words) && !db._isDemo && !dbExistMap[lw]) { db.words.push(cwRec); dbExistMap[lw] = true; }
+            }
+            if (typeof saveCustomWords === "function") saveCustomWords();
+            if (typeof _rebuildTagNamesList === "function") _rebuildTagNamesList();
+            if (typeof renderTagWall === "function") renderTagWall();
+            if (typeof computeMatches === "function") computeMatches();
+            if (typeof runSlice === "function") runSlice(false);
+          }
         } else {
           yellowMap = obj;
         }
@@ -26055,11 +26126,294 @@ body.is-app-dark .ez-zoom-float {
         renderWordTable(true);
         if (activePos >= 0) refreshDetailHlBtn(slicedRecords[activePos]);
         if (el("statsBackdrop") && el("statsBackdrop").classList.contains("open")) renderStatsWave();
-        showToast("已导入学习进度");
+        showToast(addedCustom ? ("已导入学习进度与 " + addedCustom + " 个自建/扩展词") : "已导入学习进度");
       } catch (err) { showToast("导入失败：格式不正确"); }
     };
     reader.readAsText(f, "utf-8");
   });
+
+  // ===== v3.8.39 零成本 GitHub 私有 Gist 云端自动双向同步 =====
+  var LS_GIST_CFG = "ld_gist_sync_cfg_v1";
+  var GIST_FILENAME = "lets_do_it_sync_v3.json";
+  var GIST_DESC = "Let's do it - Personal Vocabulary Sync (Private)";
+  var _gistApplyingRemote = false;
+  var _gistSyncInFlight = false;
+  var _gistAutoTimer = null;
+
+  function _loadGistCfg() {
+    try {
+      var o = JSON.parse(localStorage.getItem(LS_GIST_CFG) || "{}") || {};
+      return {
+        token: String(o.token || "").trim(),
+        gistId: String(o.gistId || "").trim(),
+        autoSync: o.autoSync !== false,
+        lastSyncAt: String(o.lastSyncAt || "")
+      };
+    } catch (_) {
+      return { token: "", gistId: "", autoSync: true, lastSyncAt: "" };
+    }
+  }
+  function _saveGistCfg(cfg) {
+    try { localStorage.setItem(LS_GIST_CFG, JSON.stringify(cfg || {})); } catch (_) {}
+  }
+  function _setGistStatus(msg, isErr) {
+    var box = el("gsGistStatusText");
+    if (!box) return;
+    box.textContent = msg;
+    box.style.color = isErr ? "#dc2626" : "var(--ui-sub)";
+  }
+  function _buildLocalSyncPayload() {
+    var impTags = (typeof _loadImportedWordlistsMap === "function") ? _loadImportedWordlistsMap() : {};
+    return {
+      version: 3,
+      updatedAt: new Date().toISOString(),
+      yellow: yellowMap || {},
+      learned: learnedMap || {},
+      encounter: encounterMap || {},
+      presets: Array.isArray(filterPresets) ? filterPresets : [],
+      customWords: Array.isArray(customWordsList) ? customWordsList : [],
+      importedWordlists: impTags || {},
+      corpusLinks: (typeof corpusLinksMap === "object" && corpusLinksMap) ? corpusLinksMap : {}
+    };
+  }
+  function _mergeSyncPayloads(localP, remoteP) {
+    var r = (remoteP && typeof remoteP === "object") ? remoteP : {};
+    var l = (localP && typeof localP === "object") ? localP : {};
+    var mergedYellow = Object.assign({}, r.yellow || {}, l.yellow || {});
+    var mergedLearned = Object.assign({}, r.learned || {}, l.learned || {});
+    var mergedEnc = Object.assign({}, r.encounter || {});
+    var lEnc = l.encounter || {};
+    Object.keys(lEnc).forEach(function (k) {
+      var a = mergedEnc[k] || { s: 0, w: 0 };
+      var b = lEnc[k] || { s: 0, w: 0 };
+      mergedEnc[k] = { s: Math.max(Number(a.s) || 0, Number(b.s) || 0), w: Math.max(Number(a.w) || 0, Number(b.w) || 0) };
+    });
+    var presetMap = {};
+    var mergedPresets = [];
+    (Array.isArray(r.presets) ? r.presets : []).concat(Array.isArray(l.presets) ? l.presets : []).forEach(function (pr) {
+      if (!pr || !pr.id) return;
+      if (!presetMap[pr.id]) { presetMap[pr.id] = pr; mergedPresets.push(pr); }
+      else { Object.assign(presetMap[pr.id], pr); }
+    });
+    var cwMap = {};
+    var mergedCustom = [];
+    (Array.isArray(r.customWords) ? r.customWords : []).concat(Array.isArray(l.customWords) ? l.customWords : []).forEach(function (rec) {
+      var lw = rec && rec[1] ? String(rec[1]).trim().toLowerCase() : "";
+      if (!lw || cwMap[lw]) return;
+      cwMap[lw] = true;
+      mergedCustom.push(rec);
+    });
+    var mergedImp = {};
+    var rImp = (r.importedWordlists && typeof r.importedWordlists === "object") ? r.importedWordlists : {};
+    var lImp = (l.importedWordlists && typeof l.importedWordlists === "object") ? l.importedWordlists : {};
+    Object.keys(Object.assign({}, rImp, lImp)).forEach(function (tag) {
+      var set = {};
+      var arr = [];
+      (Array.isArray(rImp[tag]) ? rImp[tag] : []).concat(Array.isArray(lImp[tag]) ? lImp[tag] : []).forEach(function (w) {
+        var lw = String(w || "").trim().toLowerCase();
+        if (lw && !set[lw]) { set[lw] = true; arr.push(w); }
+      });
+      if (arr.length) mergedImp[tag] = arr;
+    });
+    var mergedCorpus = Object.assign({}, r.corpusLinks || {}, l.corpusLinks || {});
+    return {
+      version: 3,
+      updatedAt: new Date().toISOString(),
+      yellow: mergedYellow,
+      learned: mergedLearned,
+      encounter: mergedEnc,
+      presets: mergedPresets,
+      customWords: mergedCustom,
+      importedWordlists: mergedImp,
+      corpusLinks: mergedCorpus
+    };
+  }
+  function _applyMergedPayloadToApp(merged) {
+    _gistApplyingRemote = true;
+    try {
+      yellowMap = merged.yellow || {};
+      learnedMap = merged.learned || {};
+      encounterMap = merged.encounter || {};
+      if (Array.isArray(merged.presets)) {
+        filterPresets = merged.presets;
+        saveFilterPresets();
+        if (typeof renderFilterPresets === "function") renderFilterPresets();
+      }
+      if (merged.importedWordlists && typeof _saveImportedWordlistsMap === "function") {
+        _saveImportedWordlistsMap(merged.importedWordlists);
+        if (typeof _applyImportedWordlistsToDb === "function" && db) _applyImportedWordlistsToDb(db);
+      }
+      if (merged.corpusLinks) {
+        corpusLinksMap = merged.corpusLinks;
+        if (typeof saveCorpusLinks === "function") saveCorpusLinks();
+      }
+      if (Array.isArray(merged.customWords)) {
+        customWordsList = merged.customWords.slice();
+        if (typeof saveCustomWords === "function") saveCustomWords();
+        if (db && Array.isArray(db.words) && !db._isDemo) {
+          var dbSet = {};
+          for (var i = 0; i < db.words.length; i++) {
+            if (db.words[i] && db.words[i][1]) dbSet[String(db.words[i][1]).toLowerCase()] = true;
+          }
+          for (var j = 0; j < customWordsList.length; j++) {
+            var rec = customWordsList[j];
+            var lw = rec && rec[1] ? String(rec[1]).trim().toLowerCase() : "";
+            if (lw && !dbSet[lw]) { db.words.push(rec); dbSet[lw] = true; }
+          }
+        }
+      }
+      saveYellow();
+      saveLearned();
+      saveEncounter();
+      if (typeof _rebuildTagNamesList === "function") _rebuildTagNamesList();
+      if (typeof renderTagWall === "function") renderTagWall();
+      if (typeof computeMatches === "function") computeMatches();
+      if (typeof runSlice === "function") runSlice(false);
+      if (typeof updateLearnedNavBadge === "function") updateLearnedNavBadge();
+      if (typeof renderWordTable === "function") renderWordTable(true);
+      if (activePos >= 0 && typeof refreshDetailHlBtn === "function") refreshDetailHlBtn(slicedRecords[activePos]);
+      if (el("statsBackdrop") && el("statsBackdrop").classList.contains("open") && typeof renderStatsWave === "function") renderStatsWave();
+    } finally {
+      _gistApplyingRemote = false;
+    }
+  }
+  async function _gistFetchJson(url, opts, token) {
+    var headers = Object.assign({
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token
+    }, (opts && opts.headers) || {});
+    var res = await fetch(url, Object.assign({}, opts || {}, { headers: headers }));
+    if (!res.ok) {
+      var errTxt = "";
+      try { errTxt = await res.text(); } catch (_) {}
+      throw new Error("GitHub API " + res.status + (errTxt ? (": " + errTxt.slice(0, 120)) : ""));
+    }
+    return res.json();
+  }
+  async function _findOrCreateGistId(cfg) {
+    if (cfg.gistId) return cfg.gistId;
+    var list = await _gistFetchJson("https://api.github.com/gists?per_page=100", { method: "GET" }, cfg.token);
+    if (Array.isArray(list)) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && list[i].files && list[i].files[GIST_FILENAME]) {
+          cfg.gistId = list[i].id;
+          _saveGistCfg(cfg);
+          if (el("gsGistIdInp")) el("gsGistIdInp").value = cfg.gistId;
+          return cfg.gistId;
+        }
+      }
+    }
+    return "";
+  }
+  async function runGistSync(opts) {
+    opts = opts || {};
+    var cfg = _loadGistCfg();
+    if (el("gsGistTokenInp") && el("gsGistTokenInp").value.trim()) cfg.token = el("gsGistTokenInp").value.trim();
+    if (el("gsGistIdInp")) cfg.gistId = el("gsGistIdInp").value.trim();
+    if (el("gsGistAutoChk")) cfg.autoSync = !!el("gsGistAutoChk").checked;
+    _saveGistCfg(cfg);
+    if (!cfg.token) {
+      if (!opts.silent) _setGistStatus("请先填入 GitHub Token（需勾选 gist 权限）。", true);
+      return { ok: false, reason: "no_token" };
+    }
+    if (_gistSyncInFlight) return { ok: false, reason: "busy" };
+    _gistSyncInFlight = true;
+    if (!opts.silent) _setGistStatus("正在与 GitHub 私有 Gist 双向同步…", false);
+    try {
+      var gistId = await _findOrCreateGistId(cfg);
+      var localP = _buildLocalSyncPayload();
+      var finalPayload = localP;
+      if (gistId && !opts.forcePush) {
+        var gistObj = await _gistFetchJson("https://api.github.com/gists/" + encodeURIComponent(gistId), { method: "GET" }, cfg.token);
+        var fileObj = gistObj && gistObj.files && gistObj.files[GIST_FILENAME];
+        if (fileObj) {
+          var rawStr = fileObj.content || "";
+          if (fileObj.truncated && fileObj.raw_url) {
+            var rRaw = await fetch(fileObj.raw_url);
+            if (rRaw.ok) rawStr = await rRaw.text();
+          }
+          if (rawStr) {
+            var remoteP = JSON.parse(rawStr);
+            finalPayload = _mergeSyncPayloads(localP, remoteP);
+            _applyMergedPayloadToApp(finalPayload);
+          }
+        }
+      }
+      var filesBody = {};
+      filesBody[GIST_FILENAME] = { content: JSON.stringify(finalPayload) };
+      var savedGist;
+      if (gistId) {
+        savedGist = await _gistFetchJson("https://api.github.com/gists/" + encodeURIComponent(gistId), {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ description: GIST_DESC, files: filesBody })
+        }, cfg.token);
+      } else {
+        savedGist = await _gistFetchJson("https://api.github.com/gists", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ description: GIST_DESC, public: false, files: filesBody })
+        }, cfg.token);
+        if (savedGist && savedGist.id) {
+          cfg.gistId = savedGist.id;
+          if (el("gsGistIdInp")) el("gsGistIdInp").value = cfg.gistId;
+        }
+      }
+      var nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      cfg.lastSyncAt = nowStr;
+      _saveGistCfg(cfg);
+      var yCnt = Object.keys(finalPayload.yellow || {}).filter(function (k) { return k !== "mature" && finalPayload.yellow[k]; }).length;
+      var lCnt = Object.keys(finalPayload.learned || {}).length;
+      var cCnt = (finalPayload.customWords || []).length;
+      var summary = "已对齐 (" + nowStr + ") · 标黄 " + yCnt + " · 已学 " + lCnt + " · 自建词 " + cCnt;
+      _setGistStatus(summary, false);
+      if (!opts.silent && typeof showToast === "function") showToast("✓ 云端同步完成：" + summary);
+      return { ok: true, gistId: cfg.gistId, counts: { yellow: yCnt, learned: lCnt, customWords: cCnt } };
+    } catch (err) {
+      var msg = "同步失败：" + (err && err.message ? err.message : String(err));
+      _setGistStatus(msg, true);
+      if (!opts.silent && typeof showToast === "function") showToast(msg);
+      return { ok: false, error: msg };
+    } finally {
+      _gistSyncInFlight = false;
+    }
+  }
+  window.__ldScheduleGistSync = function () {
+    if (_gistApplyingRemote) return;
+    var cfg = _loadGistCfg();
+    if (!cfg.token || !cfg.autoSync) return;
+    if (_gistAutoTimer) clearTimeout(_gistAutoTimer);
+    _gistAutoTimer = setTimeout(function () { runGistSync({ silent: true }); }, 4000);
+  };
+  window.__LD_GIST_SYNC__ = {
+    getConfig: _loadGistCfg,
+    saveConfig: _saveGistCfg,
+    syncNow: runGistSync,
+    mergePayloads: _mergeSyncPayloads
+  };
+  (function initGistSyncUi() {
+    var cfg = _loadGistCfg();
+    if (el("gsGistTokenInp")) el("gsGistTokenInp").value = cfg.token;
+    if (el("gsGistIdInp")) el("gsGistIdInp").value = cfg.gistId;
+    if (el("gsGistAutoChk")) el("gsGistAutoChk").checked = cfg.autoSync;
+    if (cfg.token && cfg.lastSyncAt) _setGistStatus("上次云端对齐：" + cfg.lastSyncAt + "（打开网页与改动数据时自动双向同步）", false);
+    if (el("gsGistTokenInp")) el("gsGistTokenInp").addEventListener("change", function () {
+      var c = _loadGistCfg(); c.token = this.value.trim(); _saveGistCfg(c);
+    });
+    if (el("gsGistIdInp")) el("gsGistIdInp").addEventListener("change", function () {
+      var c = _loadGistCfg(); c.gistId = this.value.trim(); _saveGistCfg(c);
+    });
+    if (el("gsGistAutoChk")) el("gsGistAutoChk").addEventListener("change", function () {
+      var c = _loadGistCfg(); c.autoSync = !!this.checked; _saveGistCfg(c);
+    });
+    if (el("gsGistSyncNowBtn")) el("gsGistSyncNowBtn").addEventListener("click", function () { runGistSync({ silent: false, forcePush: false }); });
+    if (el("gsGistForcePushBtn")) el("gsGistForcePushBtn").addEventListener("click", function () {
+      if (confirm("确定用当前设备的标黄、已学与自建词覆盖云端数据吗？")) runGistSync({ silent: false, forcePush: true });
+    });
+    if (cfg.token && cfg.autoSync) {
+      setTimeout(function () { if (db && !db._isDemo) runGistSync({ silent: true }); }, 1500);
+    }
+  })();
 
 
   // ===== 背词筛选方案（保存 / 切换 / 删除 / 独立区间记忆 / 自动同步 SQLite） =====
@@ -26083,6 +26437,7 @@ body.is-app-dark .ez-zoom-float {
   }
   function saveFilterPresets() {
     try { localStorage.setItem(LS_PRESETS, JSON.stringify(filterPresets)); } catch (_) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
   }
   function _currentFilterSnapshot() {
     return {
@@ -42522,6 +42877,7 @@ body.is-app-dark .ez-zoom-float {
   }
   function _saveImportedWordlistsMap(m) {
     try { localStorage.setItem(LS_IMPORTED_TAGS, JSON.stringify(m || {})); } catch (_) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
   }
 
   function _applyImportedWordlistsToDb(targetDb) {

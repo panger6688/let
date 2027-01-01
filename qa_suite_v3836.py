@@ -615,6 +615,64 @@ D) Chefs.
         )
         results["suite8_theme_contrast_guard"] = {"pass": s8_pass, "detail": s8}
 
+        # ------------------------------------------------------------------
+        # SUITE 9: GitHub Gist Zero-Cost Cloud Auto-Sync (Bidirectional Merge)
+        # ------------------------------------------------------------------
+        s9 = cdp.eval_js("""
+        (async () => {
+          const hasUi = !!(document.getElementById("gsGistTokenInp") && document.getElementById("gsGistIdInp") && document.getElementById("gsGistSyncNowBtn"));
+          const hasApi = !!(window.__LD_GIST_SYNC__ && typeof window.__LD_GIST_SYNC__.syncNow === "function");
+          if (!hasUi || !hasApi) return { hasUi, hasApi, ok: false };
+          const origFetch = window.fetch;
+          let patchedPayload = null;
+          window.fetch = async function(url, opts) {
+            const u = String(url || "");
+            const m = (opts && opts.method) || "GET";
+            if (u.includes("api.github.com/gists?per_page=100") && m === "GET") {
+              return new Response(JSON.stringify([{ id: "mock_gist_001", files: { "lets_do_it_sync_v3.json": {} } }]), { status: 200 });
+            }
+            if (u.includes("api.github.com/gists/mock_gist_001") && m === "GET") {
+              const remote = {
+                version: 3,
+                yellow: { "9999": 1 },
+                learned: { "9999": "2027-01-01" },
+                encounter: { "9999": { s: 4, w: 1 } },
+                customWords: [[99999, "serendipity_sync_test", "/s/", "ser", "n. 同步测试词", "", 0, "", [0], [], ["","","","","",""]]]
+              };
+              return new Response(JSON.stringify({ id: "mock_gist_001", files: { "lets_do_it_sync_v3.json": { content: JSON.stringify(remote), truncated: false } } }), { status: 200 });
+            }
+            if (u.includes("api.github.com/gists/mock_gist_001") && m === "PATCH") {
+              const body = JSON.parse(opts.body || "{}");
+              patchedPayload = JSON.parse(body.files["lets_do_it_sync_v3.json"].content);
+              return new Response(JSON.stringify({ id: "mock_gist_001" }), { status: 200 });
+            }
+            return origFetch.apply(this, arguments);
+          };
+          try {
+            document.getElementById("gsGistTokenInp").value = "ghp_mock_test_token";
+            document.getElementById("gsGistIdInp").value = "";
+            const res = await window.__LD_GIST_SYNC__.syncNow({ silent: true });
+            const savedCw = JSON.parse(localStorage.getItem("vocab_custom_words_v1") || "[]");
+            const hasMergedWord = savedCw.some(r => r && r[1] === "serendipity_sync_test");
+            const savedYellow = JSON.parse(localStorage.getItem("vocab_web_yellow_v1") || "{}");
+            // cleanup mock token
+            localStorage.removeItem("ld_gist_sync_cfg_v1");
+            return {
+              hasUi, hasApi,
+              ok: !!(res && res.ok),
+              gistId: res && res.gistId,
+              hasMergedWord,
+              hasMergedYellow: !!savedYellow["9999"],
+              patchedCustomCount: patchedPayload ? (patchedPayload.customWords || []).length : 0
+            };
+          } finally {
+            window.fetch = origFetch;
+          }
+        })()
+        """, await_promise=True)
+        s9_pass = bool(s9.get("ok") and s9.get("gistId") == "mock_gist_001" and s9.get("hasMergedWord") and s9.get("hasMergedYellow") and s9.get("patchedCustomCount", 0) >= 1)
+        results["suite9_gist_cloud_sync"] = {"pass": s9_pass, "detail": s9}
+
         all_pass = all(v["pass"] for v in results.values())
         print(json.dumps({"all_pass": all_pass, "results": results}, ensure_ascii=False, indent=2))
         return 0 if all_pass else 1
