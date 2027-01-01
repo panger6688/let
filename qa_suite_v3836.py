@@ -637,7 +637,8 @@ D) Chefs.
                 yellow: { "9999": 1 },
                 learned: { "9999": "2027-01-01" },
                 encounter: { "9999": { s: 4, w: 1 } },
-                customWords: [[99999, "serendipity_sync_test", "/s/", "ser", "n. 同步测试词", "", 0, "", [0], [], ["","","","","",""]]]
+                customWords: [[99999, "serendipity_sync_test", "/s/", "ser", "n. 同步测试词", "", 0, "", [0], [], ["","","","","",""]]],
+                newCollectedWords: [{ w: "ephemeral_oov_sync", phon: "/i/", mean: "adj. 新收词同步测试" }]
               };
               return new Response(JSON.stringify({ id: "mock_gist_001", files: { "lets_do_it_sync_v3.json": { content: JSON.stringify(remote), truncated: false } } }), { status: 200 });
             }
@@ -655,6 +656,8 @@ D) Chefs.
             const savedCw = JSON.parse(localStorage.getItem("vocab_custom_words_v1") || "[]");
             const hasMergedWord = savedCw.some(r => r && r[1] === "serendipity_sync_test");
             const savedYellow = JSON.parse(localStorage.getItem("vocab_web_yellow_v1") || "{}");
+            const savedNw = JSON.parse(localStorage.getItem("ld_new_collected_words_v1") || "[]");
+            const hasMergedNewWord = savedNw.some(r => r && r.w === "ephemeral_oov_sync");
             // cleanup mock token
             localStorage.removeItem("ld_gist_sync_cfg_v1");
             return {
@@ -662,16 +665,47 @@ D) Chefs.
               ok: !!(res && res.ok),
               gistId: res && res.gistId,
               hasMergedWord,
+              hasMergedNewWord,
               hasMergedYellow: !!savedYellow["9999"],
-              patchedCustomCount: patchedPayload ? (patchedPayload.customWords || []).length : 0
+              patchedCustomCount: patchedPayload ? (patchedPayload.customWords || []).length : 0,
+              patchedNewWordCount: patchedPayload ? (patchedPayload.newCollectedWords || []).length : 0
             };
           } finally {
             window.fetch = origFetch;
           }
         })()
         """, await_promise=True)
-        s9_pass = bool(s9.get("ok") and s9.get("gistId") == "mock_gist_001" and s9.get("hasMergedWord") and s9.get("hasMergedYellow") and s9.get("patchedCustomCount", 0) >= 1)
+        s9_pass = bool(s9.get("ok") and s9.get("gistId") == "mock_gist_001" and s9.get("hasMergedWord") and s9.get("hasMergedNewWord") and s9.get("hasMergedYellow") and s9.get("patchedCustomCount", 0) >= 1 and s9.get("patchedNewWordCount", 0) >= 1)
         results["suite9_gist_cloud_sync"] = {"pass": s9_pass, "detail": s9}
+
+        # ------------------------------------------------------------------
+        # SUITE 10: Full 7-Tab Click-Through + Mobile 390px Overflow Guard
+        # ------------------------------------------------------------------
+        tab_ids = [
+            ("背词", "openFilterBtn"),
+            ("精读", "openReaderBtn"),
+            ("精听", "openListenBtn"),
+            ("词根", "openRootsBtn"),
+            ("练习", "openStudyBtn"),
+            ("词典", "openDictBtn"),
+            ("统计", "openStatsBtn"),
+        ]
+        s10_tabs = {}
+        s10_ok = True
+        for tname, tid in tab_ids:
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 1, "mobile": False})
+            clicked = cdp.eval_js(f'(() => {{ const b = document.getElementById({json.dumps(tid)}); if (!b) return false; b.click(); return true; }})()')
+            time.sleep(0.2)
+            desk_ov = cdp.eval_js("Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+            cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
+            time.sleep(0.15)
+            mob_ov = cdp.eval_js("Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+            ok_tab = bool(clicked and desk_ov == 0 and mob_ov == 0)
+            if not ok_tab:
+                s10_ok = False
+            s10_tabs[tname] = {"clicked": bool(clicked), "desktopOverflow": desk_ov, "mobile390Overflow": mob_ov}
+        cdp.call("Emulation.clearDeviceMetricsOverride")
+        results["suite10_full_7tabs_mobile"] = {"pass": s10_ok, "detail": s10_tabs}
 
         all_pass = all(v["pass"] for v in results.values())
         print(json.dumps({"all_pass": all_pass, "results": results}, ensure_ascii=False, indent=2))

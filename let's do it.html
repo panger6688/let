@@ -17962,13 +17962,13 @@ body.is-app-dark .ez-zoom-float {
 <div class="toast" id="toastBox"></div>
 
 <script src="词库.js"></script>
-  <script src="exam_articles_db.js?v=2026v5" onerror="void 0"></script>
-<script src="exam_align_db.js" onerror="void 0"></script>
-  <script src="exam_sense_db.js" onerror="void 0"></script>
-  <script src="morph_family_db.js" onerror="void 0"></script>
-  <script src="word_family_tree_db.js" onerror="void 0"></script>
+  <script src="exam_articles_db.js?v=2026v5" defer onerror="void 0"></script>
+<script src="exam_align_db.js" defer onerror="void 0"></script>
+  <script src="exam_sense_db.js" defer onerror="void 0"></script>
+  <script src="morph_family_db.js" defer onerror="void 0"></script>
+  <script src="word_family_tree_db.js" defer onerror="void 0"></script>
 <script src="vocab_enriched_oov.js" onerror="void 0"></script>
-<script src="spoken_register_db.js" onerror="void 0"></script>
+<script src="spoken_register_db.js" defer onerror="void 0"></script>
 <script>
 (function () {
 
@@ -23519,6 +23519,7 @@ body.is-app-dark .ez-zoom-float {
   function _saveNewCollectedWords() {
     if (!_newCollectedWordsMem) return;
     try { localStorage.setItem(NEW_WORDS_LS_KEY, JSON.stringify(_newCollectedWordsMem)); } catch (_) {}
+    if (typeof window.__ldScheduleGistSync === "function") window.__ldScheduleGistSync();
   }
   function _ensureNewWordTagIdx(targetDb) {
     if (!targetDb) return -1;
@@ -26049,13 +26050,15 @@ body.is-app-dark .ez-zoom-float {
 
   el("exportProgressBtn").addEventListener("click", function () {
     var impTags = (typeof _loadImportedWordlistsMap === "function") ? _loadImportedWordlistsMap() : {};
+    var newWords = (typeof _loadNewCollectedWords === "function") ? _loadNewCollectedWords() : [];
     var payload = {
-      version: 3,
+      version: 4,
       yellow: yellowMap,
       learned: learnedMap,
       encounter: encounterMap,
       presets: filterPresets,
       customWords: Array.isArray(customWordsList) ? customWordsList : [],
+      newCollectedWords: Array.isArray(newWords) ? newWords : [],
       importedWordlists: impTags,
       corpusLinks: (typeof corpusLinksMap === "object" && corpusLinksMap) ? corpusLinksMap : {}
     };
@@ -26079,7 +26082,7 @@ body.is-app-dark .ez-zoom-float {
       try {
         var obj = JSON.parse(reader.result) || {};
         var addedCustom = 0;
-        if (obj.version === 2 || obj.version === 3) {
+        if (obj.version === 2 || obj.version === 3 || obj.version === 4) {
           yellowMap = obj.yellow || {};
           learnedMap = obj.learned || {};
           encounterMap = obj.encounter || {};
@@ -26111,6 +26114,29 @@ body.is-app-dark .ez-zoom-float {
               if (db && Array.isArray(db.words) && !db._isDemo && !dbExistMap[lw]) { db.words.push(cwRec); dbExistMap[lw] = true; }
             }
             if (typeof saveCustomWords === "function") saveCustomWords();
+            if (typeof _rebuildTagNamesList === "function") _rebuildTagNamesList();
+            if (typeof renderTagWall === "function") renderTagWall();
+            if (typeof computeMatches === "function") computeMatches();
+            if (typeof runSlice === "function") runSlice(false);
+          }
+          if (Array.isArray(obj.newCollectedWords) && obj.newCollectedWords.length && typeof _loadNewCollectedWords === "function") {
+            var curNw = _loadNewCollectedWords();
+            var nwExist = {};
+            for (var nwi = 0; nwi < curNw.length; nwi++) {
+              if (curNw[nwi] && curNw[nwi].w) nwExist[String(curNw[nwi].w).trim().toLowerCase()] = true;
+            }
+            for (var nwj = 0; nwj < obj.newCollectedWords.length; nwj++) {
+              var nwit = obj.newCollectedWords[nwj];
+              var nwlw = nwit && nwit.w ? String(nwit.w).trim().toLowerCase() : "";
+              if (nwlw && !nwExist[nwlw]) {
+                curNw.push({ w: nwlw, phon: nwit.phon || "", mean: nwit.mean || "" });
+                nwExist[nwlw] = true;
+                addedCustom++;
+              }
+            }
+            _newCollectedWordsMem = curNw;
+            if (typeof _saveNewCollectedWords === "function") _saveNewCollectedWords();
+            if (db && Array.isArray(db.words) && !db._isDemo && typeof _mergeNewCollectedWordsIntoDb === "function") _mergeNewCollectedWordsIntoDb(db);
             if (typeof _rebuildTagNamesList === "function") _rebuildTagNamesList();
             if (typeof renderTagWall === "function") renderTagWall();
             if (typeof computeMatches === "function") computeMatches();
@@ -26164,14 +26190,16 @@ body.is-app-dark .ez-zoom-float {
   }
   function _buildLocalSyncPayload() {
     var impTags = (typeof _loadImportedWordlistsMap === "function") ? _loadImportedWordlistsMap() : {};
+    var newWords = (typeof _loadNewCollectedWords === "function") ? _loadNewCollectedWords() : [];
     return {
-      version: 3,
+      version: 4,
       updatedAt: new Date().toISOString(),
       yellow: yellowMap || {},
       learned: learnedMap || {},
       encounter: encounterMap || {},
       presets: Array.isArray(filterPresets) ? filterPresets : [],
       customWords: Array.isArray(customWordsList) ? customWordsList : [],
+      newCollectedWords: Array.isArray(newWords) ? newWords : [],
       importedWordlists: impTags || {},
       corpusLinks: (typeof corpusLinksMap === "object" && corpusLinksMap) ? corpusLinksMap : {}
     };
@@ -26215,15 +26243,32 @@ body.is-app-dark .ez-zoom-float {
       });
       if (arr.length) mergedImp[tag] = arr;
     });
+    var nwMap = {};
+    var mergedNewWords = [];
+    (Array.isArray(r.newCollectedWords) ? r.newCollectedWords : []).concat(Array.isArray(l.newCollectedWords) ? l.newCollectedWords : []).forEach(function (item) {
+      var lw = (item && item.w) ? String(item.w).trim().toLowerCase() : "";
+      if (!lw) return;
+      if (!nwMap[lw]) {
+        var copy = { w: lw, phon: item.phon || "", mean: item.mean || "" };
+        nwMap[lw] = copy;
+        mergedNewWords.push(copy);
+      } else {
+        if (!nwMap[lw].phon && item.phon) nwMap[lw].phon = item.phon;
+        if ((!nwMap[lw].mean || String(nwMap[lw].mean).indexOf("oov-pending-mean") !== -1) && item.mean && String(item.mean).indexOf("oov-pending-mean") === -1) {
+          nwMap[lw].mean = item.mean;
+        }
+      }
+    });
     var mergedCorpus = Object.assign({}, r.corpusLinks || {}, l.corpusLinks || {});
     return {
-      version: 3,
+      version: 4,
       updatedAt: new Date().toISOString(),
       yellow: mergedYellow,
       learned: mergedLearned,
       encounter: mergedEnc,
       presets: mergedPresets,
       customWords: mergedCustom,
+      newCollectedWords: mergedNewWords,
       importedWordlists: mergedImp,
       corpusLinks: mergedCorpus
     };
@@ -26260,6 +26305,13 @@ body.is-app-dark .ez-zoom-float {
             var lw = rec && rec[1] ? String(rec[1]).trim().toLowerCase() : "";
             if (lw && !dbSet[lw]) { db.words.push(rec); dbSet[lw] = true; }
           }
+        }
+      }
+      if (Array.isArray(merged.newCollectedWords)) {
+        _newCollectedWordsMem = merged.newCollectedWords.slice();
+        if (typeof _saveNewCollectedWords === "function") _saveNewCollectedWords();
+        if (db && Array.isArray(db.words) && !db._isDemo && typeof _mergeNewCollectedWordsIntoDb === "function") {
+          _mergeNewCollectedWordsIntoDb(db);
         }
       }
       saveYellow();
@@ -26365,10 +26417,11 @@ body.is-app-dark .ez-zoom-float {
       var yCnt = Object.keys(finalPayload.yellow || {}).filter(function (k) { return k !== "mature" && finalPayload.yellow[k]; }).length;
       var lCnt = Object.keys(finalPayload.learned || {}).length;
       var cCnt = (finalPayload.customWords || []).length;
-      var summary = "已对齐 (" + nowStr + ") · 标黄 " + yCnt + " · 已学 " + lCnt + " · 自建词 " + cCnt;
+      var nwCnt = (finalPayload.newCollectedWords || []).length;
+      var summary = "已对齐 (" + nowStr + ") · 标黄 " + yCnt + " · 已学 " + lCnt + " · 自建词 " + cCnt + " · 新收词 " + nwCnt;
       _setGistStatus(summary, false);
       if (!opts.silent && typeof showToast === "function") showToast("✓ 云端同步完成：" + summary);
-      return { ok: true, gistId: cfg.gistId, counts: { yellow: yCnt, learned: lCnt, customWords: cCnt } };
+      return { ok: true, gistId: cfg.gistId, counts: { yellow: yCnt, learned: lCnt, customWords: cCnt, newCollectedWords: nwCnt } };
     } catch (err) {
       var msg = "同步失败：" + (err && err.message ? err.message : String(err));
       _setGistStatus(msg, true);
@@ -66809,6 +66862,13 @@ body.is-app-dark .ez-zoom-float {
 
 })();
 <__LD_ENDSCRIPT__>
+<script>
+if (location.protocol === "https:" && "serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
 </script>
