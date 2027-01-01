@@ -1,0 +1,6 @@
+.venv_speak/
+__pycache__/
+*.pyc
+qa_report_*.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,93 @@
+name: Full-Site 7-Suite Chromium & Speaking ASR QA + Pages Deploy
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-qa"
+  cancel-in-progress: false
+
+jobs:
+  chromium-qa:
+    name: Real Chromium 7-Suite QA (incl. Speaking ASR Server)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight API & audio deps for CI
+        run: |
+          pip install --no-cache-dir fastapi uvicorn python-multipart
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1; then
+            sudo apt-get install -y chromium-browser
+          fi
+
+      - name: Syntax Check (JS + Python)
+        run: |
+          node --check sentence_practice_module.js
+          node --check fsi_speaking_module.js
+          python3 -m py_compile speak_server.py
+
+      - name: Run 7-Suite Real Chromium + Speaking Server QA
+        run: |
+          python3 qa_suite_v3836.py "let's do it.html" | tee qa_report_v3836.json
+
+      - name: Upload QA Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-v3836
+          path: qa_report_v3836.json
+
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    needs: chromium-qa
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Pages dist/
+        run: |
+          mkdir -p dist
+          cp "let's do it.html" dist/index.html
+          cp "let's do it.html" "dist/let's do it.html"
+          cp sentence_practice_module.js dist/
+          cp fsi_speaking_module.js dist/
+          touch dist/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,6 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+faster-whisper>=1.1.0
+# 可选：启用真音素级窄式 IPA 诊断（取消下一行注释即可）
+# allosaurus>=1.0.2

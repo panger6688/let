@@ -1,0 +1,35 @@
+services:
+  speak-asr:
+    build: .
+    container_name: ld-speak-asr
+    restart: unless-stopped
+    environment:
+      # GPU 服务器推荐 large-v3-turbo；4核8G 纯CPU服务器推荐 small.en 或 base.en
+      - ASR_MODEL=small.en
+      - ASR_DEVICE=auto
+      - ASR_COMPUTE=auto
+      - ENABLE_ALLOSAURUS=1
+    volumes:
+      - whisper_cache:/root/.cache/huggingface
+    ports:
+      - "8767:8767"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: ld-web-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./:/srv/web:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - speak-asr
+
+volumes:
+  whisper_cache:
+  caddy_data:
+  caddy_config:

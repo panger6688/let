@@ -1,0 +1,14 @@
+# 将下面的 :80 改成你的域名（例如 speak.yourdomain.com）即可自动申请免费 HTTPS 证书
+:80 {
+    encode gzip
+
+    handle /api/speak/* {
+        reverse_proxy speak-asr:8767
+    }
+
+    handle {
+        root * /srv/web
+        try_files {path} "/let's do it.html"
+        file_server
+    }
+}
